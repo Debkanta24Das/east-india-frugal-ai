@@ -66,5 +66,5 @@ Every figure in the dashboard is explicitly tagged into one of three categories:
 **Created by:** Debkanta Das  
 **Live Dashboard:** [https://debkanta24das.github.io/east-india-frugal-ai/](https://debkanta24das.github.io/east-india-frugal-ai/)  
 <!-- Optional: Replace the placeholders below with your actual links before committing -->
-**LinkedIn:** `[Add your LinkedIn profile URL]`  
-**Email:** `[Add your email address]`
+**LinkedIn:** ` [www.linkedin.com/in/debkanta-das-1202jb]'
+**Email:** `[debkantadas@gmail.com]`
