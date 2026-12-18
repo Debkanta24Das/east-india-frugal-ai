@@ -579,27 +579,30 @@
                   <h2 class="text-base font-bold text-white">Live Shop-Floor Diagnostic Prototype</h2>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-synthetic">Synthetic Plant Demo</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-0.5">Switch between two representative East India plants to preview Day-14 Pareto & Day-38 Explainable ML outputs</p>
+                <p class="text-xs text-gray-400 mt-0.5">Switch between 3 real-world East India shop-floor scenarios to preview Day-14 Pareto & Day-38 Explainable SHAP ML outputs</p>
               </div>
 
-              <!-- Scenario Toggle -->
-              <div class="inline-flex bg-[#0F1216] p-1 rounded-xl border border-borderSubtle shrink-0">
-                <button id="btnDemoHowrah" onclick="switchPlantDemo('howrah')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all">
-                  Howrah Foundry (Casting)
+              <!-- 3-Scenario Toggle -->
+              <div class="inline-flex flex-wrap bg-[#0F1216] p-1 rounded-xl border border-borderSubtle shrink-0 gap-1">
+                <button id="btnDemoAdityapur" onclick="switchPlantDemo('adityapur')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all">
+                  Adityapur Grinding & CNC
                 </button>
-                <button id="btnDemoAdityapur" onclick="switchPlantDemo('adityapur')" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">
-                  Adityapur CNC (Machining)
+                <button id="btnDemoDurgapur" onclick="switchPlantDemo('durgapur')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">
+                  Durgapur Welding & P91
+                </button>
+                <button id="btnDemoHowrah" onclick="switchPlantDemo('howrah')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">
+                  Howrah Casting Foundry
                 </button>
               </div>
             </div>
 
-            <!-- Plant Summary KPI Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" id="demoKpiStrip">
+            <!-- Plant Summary KPI Strip (4 Columns) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5" id="demoKpiStrip">
               <!-- Populated by JS -->
             </div>
 
             <!-- Two Live Charts -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-5">
               <!-- Chart 3A: Pareto -->
               <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5">
                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -628,6 +631,11 @@
                 </div>
               </div>
             </div>
+
+            <!-- Prescriptive Shop-Floor Action Box -->
+            <div id="demoActionBox" class="bg-roiEmerald/10 border border-roiEmerald/40 rounded-xl p-4 flex items-start gap-3">
+              <!-- Populated by JS -->
+            </div>
           </div>
         </section>
 
@@ -635,184 +643,175 @@
         <!-- TAB 4: CEO P&L & CLIENT ROI SIMULATOR                     -->
         <!-- ========================================================= -->
         <section id="tab-financials" class="tab-panel hidden space-y-6">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h2 class="text-base font-bold text-white">Interactive CEO P&L & Factory Promoter ROI Simulator</h2>
-              <p class="text-xs text-gray-400">Adjust commercial assumptions live — Fixed Sprint Fee automatically synchronizes across both panels</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium badge-modeled">Modeled Business Case</span>
-          </div>
-
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
             <!-- LEFT PANEL: PwC Kolkata Practice P&L Simulator -->
             <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
-              <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="p-2 rounded-lg bg-pwcOrange/15 text-pwcAmber">
-                    <i data-lucide="briefcase" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <h3 class="text-sm font-bold text-white">PwC Kolkata Practice P&L</h3>
-                    <p class="text-[11px] text-gray-400">Wedge revenue, reusable-IP margin & Phase 2 upsell</p>
-                  </div>
+              <div class="flex items-center justify-between flex-wrap gap-2 border-b border-borderSubtle pb-4">
+                <div>
+                  <h2 class="text-base font-bold text-white">PwC Kolkata Practice P&amp;L Simulator</h2>
+                  <p class="text-xs text-gray-400 mt-0.5">Lean Pod: 0.15 Partner/Director + 1 Manager + 2 Associates • 60–70% IP reuse</p>
                 </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
               </div>
 
-              <!-- Sliders -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                  <div class="flex justify-between text-xs mb-2">
-                    <span class="text-gray-300">Year-1 Pilot Plants</span>
+              <!-- Live Sliders -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Year-1 Pilot Plants</span>
                     <span id="valPlants" class="font-mono font-bold text-pwcAmber">10 Plants</span>
                   </div>
-                  <input type="range" id="sliderPlants" min="4" max="20" step="1" value="10" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>4</span><span>20</span></div>
+                  <input id="sliderPlants" type="range" min="4" max="20" step="1" value="10" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>4</span><span>10 (Base)</span><span>20</span>
+                  </div>
                 </div>
 
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                  <div class="flex justify-between text-xs mb-2">
-                    <span class="text-gray-300">Fixed Sprint Fee</span>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Fixed 60-Day Sprint Fee</span>
                     <span id="valFee" class="font-mono font-bold text-pwcAmber">₹15 Lakh</span>
                   </div>
-                  <input type="range" id="sliderFee" min="12" max="18" step="1" value="15" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>₹12L</span><span>₹18L</span></div>
+                  <input id="sliderFee" type="range" min="12" max="18" step="1" value="15" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>₹12L</span><span>₹15L (Midpoint)</span><span>₹18L</span>
+                  </div>
                 </div>
 
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                  <div class="flex justify-between text-xs mb-2">
-                    <span class="text-gray-300">Phase 2 Conversion</span>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Phase 2 Managed Services Conversion</span>
                     <span id="valConv" class="font-mono font-bold text-pwcAmber">35%</span>
                   </div>
-                  <input type="range" id="sliderConv" min="15" max="60" step="5" value="35" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>15%</span><span>60%</span></div>
+                  <input id="sliderConv" type="range" min="15" max="60" step="5" value="35" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>15%</span><span>35% (Base)</span><span>60%</span>
+                  </div>
                 </div>
 
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                  <div class="flex justify-between text-xs mb-2">
-                    <span class="text-gray-300">Phase 2 Annual Retainer</span>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Phase 2 Annual Retainer</span>
                     <span id="valRetainer" class="font-mono font-bold text-pwcAmber">₹50 Lakh</span>
                   </div>
-                  <input type="range" id="sliderRetainer" min="30" max="75" step="5" value="50" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>₹30L</span><span>₹75L</span></div>
+                  <input id="sliderRetainer" type="range" min="30" max="75" step="5" value="50" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>₹30L</span><span>₹50L (Base)</span><span>₹75L</span>
+                  </div>
                 </div>
               </div>
 
               <!-- Live Outputs -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Yr-1 Wedge Rev</div>
-                  <div id="outWedgeRev" class="text-lg font-bold font-mono text-white mt-1">₹1.50 Cr</div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-gray-400">Year-1 Wedge Revenue</div>
+                  <div id="outWedgeRev" class="text-lg font-bold font-mono text-white mt-0.5">₹1.50 Cr</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Yr-2 Managed Rev</div>
-                  <div id="outPhase2Rev" class="text-lg font-bold font-mono text-pwcAmber mt-1">₹1.75 Cr</div>
+                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-gray-400">Year-2 Recurring Revenue</div>
+                  <div id="outPhase2Rev" class="text-lg font-bold font-mono text-pwcAmber mt-0.5">₹1.75 Cr</div>
                 </div>
-                <div class="bg-pwcOrange/15 border border-pwcOrange/40 rounded-lg p-3">
-                  <div class="text-[10px] text-pwcAmber uppercase font-semibold">18-Mo Total Pool</div>
-                  <div id="outTotalPool" class="text-lg font-bold font-mono text-white mt-1">₹3.25 Cr</div>
+                <div class="bg-pwcOrange/15 border border-pwcOrange/40 rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-pwcAmber font-semibold">18-Month Account Pool</div>
+                  <div id="outTotalPool" class="text-xl font-bold font-mono text-white mt-0.5">₹3.25 Cr</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Avg Gross Margin</div>
-                  <div id="outAvgMargin" class="text-lg font-bold font-mono text-roiEmerald mt-1">45.9%</div>
+                <div class="bg-roiEmerald/10 border border-roiEmerald/40 rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-roiEmerald font-semibold">Avg. Portfolio Gross Margin</div>
+                  <div id="outAvgMargin" class="text-xl font-bold font-mono text-white mt-0.5">46.2%</div>
                 </div>
               </div>
 
               <!-- Reusable-IP Margin Scaling Chart -->
               <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-4">
                 <div class="flex items-center justify-between mb-2">
-                  <h4 class="text-xs font-bold text-white">Reusable-IP Margin Scaling Curve (60–70% Code Reuse)</h4>
-                  <span class="text-[10px] font-mono text-gray-400">Plant #1 → Plant #<span id="labelMaxPlant">10</span></span>
+                  <h3 class="text-xs font-bold text-white">Reusable-IP Margin Scaling (Plant #1 → Plant #<span id="labelMaxPlant">10</span>)</h3>
+                  <span class="text-[10px] font-mono text-pwcAmber">25% → 54% GM</span>
                 </div>
-                <div class="h-52 w-full relative">
+                <div class="h-48 w-full relative">
                   <canvas id="chartMarginCurve"></canvas>
-                </div>
-                <div class="mt-3 pt-2.5 border-t border-borderSubtle text-[11px] text-gray-400 flex items-center gap-2">
-                  <i data-lucide="users" class="w-3.5 h-3.5 text-pwcAmber shrink-0"></i>
-                  <span><strong>Lean Delivery Pod:</strong> 0.15 Partner/Director + 1 Manager + 2 Associates (1 Mechanical/QA Ops + 1 Python/BI).</span>
                 </div>
               </div>
             </div>
 
             <!-- RIGHT PANEL: Factory Promoter ROI Calculator -->
             <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
-              <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="p-2 rounded-lg bg-roiEmerald/15 text-roiEmerald">
-                    <i data-lucide="factory" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <h3 class="text-sm font-bold text-white">Factory Promoter ROI Calculator</h3>
-                    <p class="text-[11px] text-gray-400">Why a ₹50–500 Cr MD signs off within 1 meeting</p>
-                  </div>
+              <div class="flex items-center justify-between flex-wrap gap-2 border-b border-borderSubtle pb-4">
+                <div>
+                  <h2 class="text-base font-bold text-white">Factory Promoter ROI Calculator</h2>
+                  <p class="text-xs text-gray-400 mt-0.5">Synced to Sprint Fee: <span id="syncedFeeBadge" class="font-mono font-bold text-pwcAmber">₹15L</span> • Zero ERP capex required</p>
                 </div>
-                <span class="text-[11px] font-mono text-gray-400 bg-[#0F1216] px-2.5 py-1 rounded-md border border-borderSubtle">
-                  Synced Fee: <strong id="syncedFeeBadge" class="text-pwcAmber">₹15L</strong>
-                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
               </div>
 
-              <!-- Sliders -->
-              <div class="space-y-3.5">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                  <div class="flex justify-between text-xs mb-2">
-                    <span class="text-gray-300">Plant Annual Revenue</span>
+              <!-- Live Sliders -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Plant Annual Revenue</span>
                     <span id="valPlantRev" class="font-mono font-bold text-roiEmerald">₹150 Cr</span>
                   </div>
-                  <input type="range" class="emerald-slider" id="sliderPlantRev" min="50" max="500" step="10" value="150" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>₹50 Cr</span><span>₹500 Cr</span></div>
+                  <input id="sliderPlantRev" class="emerald-slider" type="range" min="50" max="500" step="10" value="150" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>₹50 Cr</span><span>₹150 Cr (Mid)</span><span>₹500 Cr</span>
+                  </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                    <div class="flex justify-between text-xs mb-2">
-                      <span class="text-gray-300">Current Scrap & Downtime %</span>
-                      <span id="valLeakPct" class="font-mono font-bold text-riskCrimson">5.0%</span>
-                    </div>
-                    <input type="range" class="emerald-slider" id="sliderLeakPct" min="2.0" max="10.0" step="0.5" value="5.0" oninput="updateFinancialModels()" />
-                    <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>2.0%</span><span>10.0%</span></div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Current Annual Scrap &amp; Downtime Loss %</span>
+                    <span id="valLeakPct" class="font-mono font-bold text-riskCrimson">5.0%</span>
                   </div>
+                  <input id="sliderLeakPct" class="emerald-slider" type="range" min="2" max="10" step="0.5" value="5" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>2.0%</span><span>5.0% (Typical)</span><span>10.0%</span>
+                  </div>
+                </div>
 
-                  <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-                    <div class="flex justify-between text-xs mb-2">
-                      <span class="text-gray-300">Target Reduction via Sprint</span>
-                      <span id="valRedPct" class="font-mono font-bold text-roiEmerald">20%</span>
-                    </div>
-                    <input type="range" class="emerald-slider" id="sliderRedPct" min="10" max="35" step="5" value="20" oninput="updateFinancialModels()" />
-                    <div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono"><span>10%</span><span>35%</span></div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-gray-300 font-medium">Target Loss Reduction via 60-Day Sprint</span>
+                    <span id="valRedPct" class="font-mono font-bold text-roiEmerald">20%</span>
+                  </div>
+                  <input id="sliderRedPct" class="emerald-slider" type="range" min="10" max="35" step="1" value="20" oninput="updateFinancialModels()" />
+                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                    <span>10% (Conservative)</span><span>20% (Base)</span><span>35%</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Live Outputs -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Annual Leak</div>
-                  <div id="outAnnualLeak" class="text-lg font-bold font-mono text-riskCrimson mt-1">₹7.50 Cr</div>
+              <!-- Live Client ROI Outputs -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-gray-400">Est. Annual Rupee Leak</div>
+                  <div id="outAnnualLeak" class="text-lg font-bold font-mono text-riskCrimson mt-0.5">₹7.50 Cr</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Yr-1 Savings</div>
-                  <div id="outClientSavings" class="text-lg font-bold font-mono text-roiEmerald mt-1">₹1.50 Cr</div>
+                <div class="bg-roiEmerald/15 border border-roiEmerald/40 rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-roiEmerald font-semibold">Annual Client Savings</div>
+                  <div id="outClientSavings" class="text-xl font-bold font-mono text-white mt-0.5">₹1.50 Cr</div>
                 </div>
-                <div class="bg-roiEmerald/15 border border-roiEmerald/40 rounded-lg p-3">
-                  <div class="text-[10px] text-roiEmerald uppercase font-semibold">Net ROI Multiple</div>
-                  <div id="outRoiMultiple" class="text-lg font-bold font-mono text-white mt-1">9.0x</div>
+                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-gray-400">Net Year-1 ROI Multiple</div>
+                  <div id="outRoiMultiple" class="text-xl font-bold font-mono text-roiEmerald mt-0.5">9.0x</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3">
-                  <div class="text-[10px] text-gray-400 uppercase">Payback Period</div>
-                  <div id="outPayback" class="text-lg font-bold font-mono text-pwcAmber mt-1">1.2 mos</div>
+                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                  <div class="text-[10px] uppercase text-gray-400">Payback Period</div>
+                  <div id="outPayback" class="text-xl font-bold font-mono text-pwcAmber mt-0.5">1.2 mos</div>
                 </div>
               </div>
 
-              <!-- Client ROI Comparison Chart -->
+              <!-- Client ROI Visual Chart -->
               <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-4">
                 <div class="flex items-center justify-between mb-2">
-                  <h4 class="text-xs font-bold text-white">Year-1 Client Value Creation Breakdown (₹ Lakh)</h4>
-                  <span class="text-[10px] font-mono text-roiEmerald">Discretionary Capex Approval</span>
+                  <h3 class="text-xs font-bold text-white">Promoter Economics: Fee vs. Year-1 Value Created</h3>
+                  <span class="text-[10px] font-mono text-roiEmerald">₹ Lakh</span>
                 </div>
-                <div class="h-52 w-full relative">
+                <div class="h-48 w-full relative">
                   <canvas id="chartClientRoi"></canvas>
                 </div>
               </div>
             </div>
+
           </div>
         </section>
 
@@ -825,12 +824,11 @@
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
               <div>
                 <h2 class="text-base font-bold text-white">Low-CAC Cluster Acquisition Playbook</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Acquire mid-market factories in batches rather than expensive 1-by-1 partner cold calls</p>
+                <p class="text-xs text-gray-400 mt-0.5">Three batch-distribution channels that eliminate unprofitable single-plant cold sales</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
             </div>
-
-            <div class="space-y-3" id="gtmAccordion">
+            <div id="gtmAccordion" class="space-y-3">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -839,10 +837,10 @@
           <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h2 class="text-base font-bold text-white">CEO Risk & Execution Guardrail Matrix</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Proactive structural controls protecting delivery margin, shop-floor adoption, and PwC brand trust</p>
+                <h2 class="text-base font-bold text-white">Execution Risk &amp; CEO Guardrail Matrix</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Pre-engineered commercial, technical, and 2026 AI governance controls to protect margin and brand trust</p>
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap" id="riskFilterBtns">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="filterRiskCards('all')" data-rfilter="all" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pwcOrange text-white">All Risks</button>
                 <button onclick="filterRiskCards('Data')" data-rfilter="Data" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Data</button>
                 <button onclick="filterRiskCards('Commercial')" data-rfilter="Commercial" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Commercial</button>
@@ -850,8 +848,7 @@
                 <button onclick="filterRiskCards('AI Trust')" data-rfilter="AI Trust" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">AI Trust</button>
               </div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="riskGrid">
+            <div id="riskGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -863,54 +860,65 @@
       <!-- SUMMARY / PRINT VIEW (Hidden unless toggled)              -->
       <!-- ========================================================= -->
       <div id="printSummaryView" class="hidden flex-1 px-4 sm:px-8 py-6 max-w-5xl w-full mx-auto space-y-6">
-        <div class="print-card bg-bgCard border border-borderSubtle rounded-xl p-6">
-          <div class="flex items-center justify-between border-b border-borderSubtle print-border pb-4 mb-4">
+        <div class="print-card bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
+          <!-- Print Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderSubtle print-border pb-4">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-pwcAmber">Executive Strategy Brief • PwC India (East Region – Kolkata)</div>
-              <h2 class="text-xl font-bold mt-1">Closing the Frugal AI Gap: Capturing Eastern India's Mid-Market Manufacturing Opportunity</h2>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-pwcAmber">Executive Strategy Brief • PwC India (East Region – Kolkata)</div>
+              <h2 class="text-xl font-bold text-white mt-0.5">Closing the Frugal AI Gap: Eastern India Mid-Market Manufacturing</h2>
+              <p class="text-xs text-gray-400 print-muted mt-1">Target Segment: ₹50 Cr – ₹500 Cr Industrial Manufacturers (West Bengal, Jharkhand, Odisha)</p>
             </div>
-            <div class="text-right text-xs print-muted text-gray-400 font-mono">
-              <div>FY26–27 Proposal</div>
-              <div>Target: ₹50–500 Cr Plants</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-            <div class="p-3 rounded-lg bg-[#12161C] print-card border border-borderSubtle">
-              <div class="text-[10px] uppercase print-muted text-gray-400">PwC FY26 Growth</div>
-              <div class="text-base font-bold font-mono">+3.5% (US$60.2B)</div>
-              <div class="text-[10px] print-muted text-gray-400">APAC +7.7% | EMEA +0.7%</div>
-            </div>
-            <div class="p-3 rounded-lg bg-[#12161C] print-card border border-borderSubtle">
-              <div class="text-[10px] uppercase print-muted text-gray-400">Mfg AI Paradox</div>
-              <div class="text-base font-bold font-mono">59% vs. 60.6/100</div>
-              <div class="text-[10px] print-muted text-gray-400">0 Leaders | Exec 15.1/25</div>
-            </div>
-            <div class="p-3 rounded-lg bg-[#12161C] print-card border border-borderSubtle">
-              <div class="text-[10px] uppercase print-muted text-gray-400">Proposed Wedge</div>
-              <div class="text-base font-bold font-mono">₹15L / 60 Days</div>
-              <div class="text-[10px] print-muted text-gray-400">Zero ERP Rip & Replace</div>
-            </div>
-            <div class="p-3 rounded-lg bg-[#12161C] print-card border border-borderSubtle">
-              <div class="text-[10px] uppercase print-muted text-gray-400">18-Mo Revenue Pool</div>
-              <div id="printTotalPool" class="text-base font-bold font-mono">₹3.25 Cr</div>
-              <div id="printMarginNote" class="text-[10px] print-muted text-gray-400">10 Pilots → 35% Phase 2</div>
+            <div class="text-left sm:text-right">
+              <div class="text-[11px] font-mono text-gray-400 print-muted">FY2026 Strategic Case</div>
+              <div class="text-xs font-semibold text-roiEmerald">60-Day Productized Sprint</div>
             </div>
           </div>
 
+          <!-- Print KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+              <div class="text-[10px] uppercase text-gray-400 print-muted">PwC Global / APAC FY26</div>
+              <div class="text-base font-bold font-mono text-white mt-0.5">+3.5% / +7.7%</div>
+              <div class="text-[10px] text-gray-400 print-muted">Published FY26 Results</div>
+            </div>
+            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+              <div class="text-[10px] uppercase text-gray-400 print-muted">Mfg AI Paradox</div>
+              <div class="text-base font-bold font-mono text-riskCrimson mt-0.5">59% vs 60.6/100</div>
+              <div class="text-[10px] text-gray-400 print-muted">0 Leader-tier Firms</div>
+            </div>
+            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+              <div class="text-[10px] uppercase text-gray-400 print-muted">18-Mo Modeled Pool</div>
+              <div id="printTotalPool" class="text-base font-bold font-mono text-roiEmerald mt-0.5">₹3.25 Cr</div>
+              <div id="printMarginNote" class="text-[10px] text-gray-400 print-muted">10 Pilots → 35% Phase 2</div>
+            </div>
+            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+              <div class="text-[10px] uppercase text-gray-400 print-muted">MSME Mfg AI Prize</div>
+              <div class="text-base font-bold font-mono text-pwcAmber mt-0.5">$135.6–149.9B</div>
+              <div class="text-[10px] text-gray-400 print-muted">PwC–ORF (2035)</div>
+            </div>
+          </div>
+
+          <!-- Print Sections -->
           <div class="space-y-4 text-xs leading-relaxed">
             <div>
-              <h3 class="font-bold text-sm text-pwcAmber mb-1">1. The Commercial Missing Link</h3>
+              <h3 class="font-bold text-sm text-pwcAmber mb-1">1. The Strategic Problem &amp; Commercial Missing Link</h3>
               <p class="print-muted text-gray-300">
-                PwC India's 2026 research proves massive manufacturing AI demand (59% priority) alongside the lowest execution maturity in India (60.6/100, 0 Leaders). While MSMEs drive 35.4% of manufacturing GVA and represent a US$135.6B–$149.9B AI prize by 2035, traditional ₹1.5–5 Cr enterprise consulting retainers cannot economically serve ₹50–500 Cr East India plants across Howrah–Hooghly, Durgapur–Asansol, Jamshedpur–Adityapur, and Rourkela–Kalinganagar.
+                While PwC India's July 2026 research shows <strong>59%</strong> of Indian industrial manufacturers view AI as their top 5-year strategic technology, its October 2026 <em>AI Readiness Index</em> ranked Manufacturing dead last at <strong>60.6/100</strong> with <strong>zero Leader-tier firms</strong> and Execution (15.1/25) as the weakest pillar. Across East India's ₹50–500 Cr manufacturing clusters (Adityapur, Durgapur, Howrah, Rourkela), promoter-led plants cannot sign ₹1.5–5 Cr enterprise ERP retainers, leaving a high-margin mid-market gap to boutique vendors.
               </p>
             </div>
+
             <div>
-              <h3 class="font-bold text-sm text-pwcAmber mb-1">2. The 60-Day Productized Solution</h3>
-              <p class="print-muted text-gray-300">
-                A fixed-fee ₹12–18L sprint delivered by a lean pod (0.15 Partner/Director + 1 Manager + 2 Associates): Days 1–14 Shop-Floor Value Audit (Rupee-Leak Pareto), Days 15–38 Lightweight Excel/Mobile Ingestion + Deterministic Python ML (Random Forest/SHAP) & Power BI, Days 39–52 Floor Shadow-Run, and Days 53–60 Executive ROI Readout & Phase 2 Managed Services conversion.
+              <h3 class="font-bold text-sm text-pwcAmber mb-1">2. The 60-Day Productized Solution &amp; Target Shop-Floor Scenarios</h3>
+              <p class="print-muted text-gray-300 mb-2">
+                A fixed-fee ₹12–18L sprint delivered by a lean pod (0.15 Partner/Director + 1 Manager + 2 Associates): Days 1–14 Shop-Floor Value Audit (Rupee-Leak Pareto), Days 15–38 Lightweight Excel/Mobile Ingestion + Deterministic Python ML (XGBoost/Random Forest + SHAP) &amp; Power BI, Days 39–52 Floor Shadow-Run, and Days 53–60 Executive ROI Readout &amp; Phase 2 Managed Services conversion.
               </p>
+              <ul class="list-disc pl-5 space-y-1 print-muted text-gray-300">
+                <li><strong>Adityapur Precision Grinding &amp; CNC:</strong> Targets ₹14.8L/mo leak (grinding burn, Ra &gt; 0.8µm, GD&amp;T runout) → ₹3.3–4.1L/mo 60-day recovery.</li>
+                <li><strong>Durgapur Heavy Fabrication &amp; P91 Piping:</strong> Targets ₹18.2L/mo leak (RT/UT weld rework, PWHT HAZ hardness drift) → ₹4.0–5.1L/mo 60-day recovery.</li>
+                <li><strong>Howrah Casting &amp; Valve Foundry:</strong> Targets ₹12.4L/mo leak (gas porosity, shrinkage cavities, furnace downtime) → ₹2.6–3.4L/mo 60-day recovery.</li>
+              </ul>
             </div>
+
             <div>
               <h3 class="font-bold text-sm text-pwcAmber mb-1">3. Key Risk Guardrails</h3>
               <ul class="list-disc pl-5 space-y-1 print-muted text-gray-300">
@@ -951,9 +959,9 @@
     const charts = {};
     let currentTab = 'overview';
     let currentDivergenceMode = 'region';
-    let currentClusterId = 'howrah';
+    let currentClusterId = 'adityapur';
     let currentSprintPhase = 0;
-    let currentPlantDemo = 'howrah';
+    let currentPlantDemo = 'adityapur';
     let isPrintView = false;
 
     // ---------------------------------------------------------
@@ -961,37 +969,37 @@
     // ---------------------------------------------------------
     const clusterData = [
       {
-        id: 'howrah',
-        name: 'Howrah–Hooghly',
-        state: 'West Bengal',
-        scale: '~3,000 units (~320 foundries)',
-        industries: 'Railways, Valves, Pumps, Grey/Ductile Iron Castings & Exports',
-        leaks: '4%–10% casting scrap & gas porosity, manual heat-sheet & QA logs',
-        profile: '₹60 Cr – ₹250 Cr promoter-led foundries & valve exporters',
-        leakEst: '₹3.5 Cr – ₹12 Cr / yr per plant',
-        wedge: 'Pouring temperature / sand moisture scrap root-cause diagnostic + digital heat-sheet QA automation.'
+        id: 'adityapur',
+        name: 'Jamshedpur–Adityapur',
+        state: 'Jharkhand',
+        scale: 'Auto & Precision Ancillary Hub',
+        industries: 'Tier-1/Tier-2 Forging, Precision Grinding, CNC Machining & Auto Ancillaries',
+        leaks: 'Thermal grinding burn, Ra surface finish & GD&T cylindricity/runout tolerance drift, wheel-wear cycle creep, OEM late-delivery penalties',
+        profile: '₹75 Cr – ₹400 Cr precision auto-component & grinding suppliers',
+        leakEst: '₹4 Cr – ₹15 Cr / yr per plant',
+        wedge: 'Automated wheel-dressing interval alerts + refractometer coolant & GD&T tolerance drift diagnostic.'
       },
       {
         id: 'durgapur',
         name: 'Durgapur–Asansol',
         state: 'West Bengal',
-        scale: 'Secondary Steel & Heavy Belt',
-        industries: 'Induction Furnaces, Rolling Mills, Structural & Heavy Fabrication',
-        leaks: 'Unplanned rolling/furnace downtime, energy-per-ton & yield variance',
-        profile: '₹100 Cr – ₹500 Cr induction furnace & rolling mill units',
+        scale: 'Secondary Steel & Heavy Fabrication',
+        industries: 'Secondary Steel, Heavy Fabrication, Pressure Vessels & P91/Boiler Piping',
+        leaks: 'RT/UT weld repair rework, PWHT hardness/soak-time drift, thermal weld distortion, manual ASME/IBR QA documentation delays',
+        profile: '₹100 Cr – ₹500 Cr fabrication, vessel & boiler-piping units',
         leakEst: '₹5 Cr – ₹20 Cr / yr per plant',
-        wedge: 'Mill stoppage Pareto tracker & energy-per-ton anomaly alert dashboard using existing shift logs.'
+        wedge: 'Digital pre-weld hold-point tracker + automated Python parsing of PWHT thermocouple soak charts.'
       },
       {
-        id: 'adityapur',
-        name: 'Jamshedpur–Adityapur',
-        state: 'Jharkhand',
-        scale: 'Auto & Precision Ancillary Hub',
-        industries: 'Tier-1/Tier-2 Forging, CNC Machining, Auto Components',
-        leaks: 'Dimensional CNC rejection drift, tool breakage, OEM late-delivery penalties',
-        profile: '₹75 Cr – ₹400 Cr precision auto-component suppliers',
-        leakEst: '₹4 Cr – ₹15 Cr / yr per plant',
-        wedge: 'Tool-wear & shift rejection predictor + automated PPAP / dimensional QA summary generator.'
+        id: 'howrah',
+        name: 'Howrah–Hooghly',
+        state: 'West Bengal',
+        scale: '~3,000 units (~320 foundries)',
+        industries: 'Railways, Valves, Pumps, Grey/Ductile Iron Castings & Exports',
+        leaks: '4%–10% casting scrap/porosity, furnace melt yield variance, manual sand-lab & QA logs',
+        profile: '₹60 Cr – ₹250 Cr promoter-led foundries & valve exporters',
+        leakEst: '₹3.5 Cr – ₹12 Cr / yr per plant',
+        wedge: 'Pouring temperature & green-sand moisture scrap root-cause diagnostic + digital heat-sheet traceability.'
       },
       {
         id: 'rourkela',
@@ -999,10 +1007,10 @@
         state: 'Odisha',
         scale: 'Steel Ancillary & Heavy Engg',
         industries: 'Steel Ancillaries, Plant Equipment, Heavy Structural Fabrication',
-        leaks: 'Fragmented maintenance records, manual NDT/weld compliance reporting',
+        leaks: 'Fragmented maintenance records, unplanned crane/mill downtime, manual NDT/compliance reporting',
         profile: '₹80 Cr – ₹450 Cr structural fabrication & plant equipment makers',
         leakEst: '₹4 Cr – ₹16 Cr / yr per plant',
-        wedge: 'Automated NDT/weld inspection log digitization & preventive maintenance threshold alerts.'
+        wedge: 'Automated NDT/weld inspection log digitization & preventive crane/mill maintenance threshold alerts.'
       }
     ];
 
@@ -1100,25 +1108,41 @@
     ];
 
     const plantDemos = {
-      howrah: {
-        name: 'Howrah Foundry (Casting & Melting)',
-        monthlyLeak: '₹40.0 Lakh / mo',
-        top2Share: '61.0%',
-        recoverableAnnual: '₹96.0 Lakh / yr',
-        paretoLabels: ['Gas Porosity', 'Sand Inclusion', 'Furnace Stops', 'Dim. Warpage', 'Cold Shut', 'Manual QA'],
-        paretoValues: [14.8, 9.6, 7.2, 4.1, 2.8, 1.5],
-        shapLabels: ['Pouring Temp Var (>±18°C)', 'Green Sand Moisture Drift', 'Night-Shift Handover Gap', 'Ladle Inoculant Timing', 'Scrap Charge Impurity'],
-        shapValues: [34, 25, 17, 13, 11]
-      },
       adityapur: {
-        name: 'Adityapur CNC Ancillary (Machining & QA)',
-        monthlyLeak: '₹43.0 Lakh / mo',
-        top2Share: '61.9%',
-        recoverableAnnual: '₹1.03 Cr / yr',
-        paretoLabels: ['Bore/OD Drift', 'Spindle/Coolant', 'Tool Chatter', 'Surface Finish', 'Setup Overrun', 'OEM Penalty'],
-        paretoValues: [16.2, 10.4, 6.8, 4.5, 3.1, 2.0],
-        shapLabels: ['Insert Wear (>180 Cycles)', 'Coolant Pressure Drop', 'Thermal Drift Post-Warmup', 'Fixture Clamping Torque', 'Steel Hardness Spread'],
-        shapValues: [36, 24, 18, 13, 9]
+        name: 'Adityapur Precision Grinding & CNC',
+        tag: 'Grinding & GD&T Tolerance Drift',
+        monthlyLeak: '₹14.8 Lakh / mo',
+        top2Share: '63.5%',
+        recovery60d: '₹3.3–4.1 Lakh / mo',
+        paretoLabels: ['Grinding Burn / Ra>0.8µm', 'GD&T Runout / Cyl.', 'Wheel-Wear Creep', 'Coolant & Chatter', 'Fixture Warpage'],
+        paretoValues: [5.6, 3.8, 2.4, 1.8, 1.2],
+        shapLabels: ['Wheel Dressing Overrun (>45 cyc)', 'Coolant Conc. & Flow (<5.2%)', 'Shift-B Infeed / DOC Spike', 'Abrasive G-Ratio Degradation', 'Turning Allowance Variance'],
+        shapValues: [34, 25, 19, 13, 9],
+        action: 'Zero-capex fix: Tie automated dressing alerts to CNC part-count logs and enforce pre-shift refractometer coolant checks; modeled to cut burn/GD&T rework by 22–28% without machine replacement.'
+      },
+      durgapur: {
+        name: 'Durgapur Heavy Fab & P91 Piping',
+        tag: 'Welding, PWHT & NDT QA Control',
+        monthlyLeak: '₹18.2 Lakh / mo',
+        top2Share: '63.7%',
+        recovery60d: '₹4.0–5.1 Lakh / mo',
+        paretoLabels: ['RT/UT Weld Cut-Out', 'PWHT HAZ Hardness', 'Thermal Distortion', 'NDT / ASME Log Delay', 'DPT Cracks & Coating'],
+        paretoValues: [7.1, 4.5, 3.1, 2.1, 1.4],
+        shapLabels: ['Pre-Heat/Interpass (Out 200–250°C)', 'PWHT Thermocouple Variance', '5G/6G Root-Gap Fit-Up Dev.', 'Electrode Oven Moisture Time', 'Night-Shift Weld Sequence'],
+        shapValues: [33, 26, 20, 13, 8],
+        action: 'Zero-capex fix: Replace clipboard weld maps with digital pre-weld hold-point checks and automated Python parsing of PWHT thermocouple charts to flag HAZ drift before final RT/UT inspection.'
+      },
+      howrah: {
+        name: 'Howrah Casting & Valve Foundry',
+        tag: 'Casting Yield & Porosity Control',
+        monthlyLeak: '₹12.4 Lakh / mo',
+        top2Share: '63.7%',
+        recovery60d: '₹2.6–3.4 Lakh / mo',
+        paretoLabels: ['Gas Porosity / Blowhole', 'Shrinkage & Hot-Tear', 'Furnace Melt Stops', 'Core Shift / Mismatch', 'Manual QA Holds'],
+        paretoValues: [4.8, 3.1, 2.2, 1.4, 0.9],
+        shapLabels: ['Pouring Temp Variance (±25°C)', 'Green Sand Moisture Drift', 'Inoculant & Charge Chem.', 'Mold Compaction Drop', 'Shift Handover Hold Delay'],
+        shapValues: [35, 27, 18, 12, 8],
+        action: 'Zero-capex fix: Digitize furnace tap-temp and sand-lab test sheets per heat to trigger shift-supervisor alerts before pouring, stabilizing casting yield with auditable batch traceability.'
       }
     };
 
@@ -1509,12 +1533,17 @@
 
     function switchPlantDemo(key) {
       currentPlantDemo = key;
-      document.getElementById('btnDemoHowrah').className = key === 'howrah'
-        ? 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all'
-        : 'px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all';
-      document.getElementById('btnDemoAdityapur').className = key === 'adityapur'
-        ? 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all'
-        : 'px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all';
+      const btns = {
+        adityapur: document.getElementById('btnDemoAdityapur'),
+        durgapur: document.getElementById('btnDemoDurgapur'),
+        howrah: document.getElementById('btnDemoHowrah')
+      };
+      Object.entries(btns).forEach(([k, el]) => {
+        if (!el) return;
+        el.className = k === key
+          ? 'px-3 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all'
+          : 'px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all';
+      });
 
       renderPlantDemoCharts();
     }
@@ -1522,21 +1551,38 @@
     function renderPlantDemoCharts() {
       const demo = plantDemos[currentPlantDemo];
 
-      // Update KPI strip
+      // Update 4-Column KPI strip
       document.getElementById('demoKpiStrip').innerHTML = `
         <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-          <div class="text-[10px] uppercase text-gray-400">Monthly Scrap & Downtime Leak</div>
+          <div class="text-[10px] uppercase text-gray-400">Active Cluster Scenario</div>
+          <div class="text-sm font-bold text-white mt-0.5 leading-snug">${demo.name}</div>
+          <div class="text-[10px] text-pwcAmber mt-0.5">${demo.tag}</div>
+        </div>
+        <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+          <div class="text-[10px] uppercase text-gray-400">Est. Monthly Rupee Leak</div>
           <div class="text-lg font-bold font-mono text-riskCrimson mt-0.5">${demo.monthlyLeak}</div>
         </div>
         <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
-          <div class="text-[10px] uppercase text-gray-400">Top-2 Defect Modes Share</div>
+          <div class="text-[10px] uppercase text-gray-400">Top-2 Pareto Drivers Share</div>
           <div class="text-lg font-bold font-mono text-pwcAmber mt-0.5">${demo.top2Share}</div>
         </div>
         <div class="bg-roiEmerald/10 border border-roiEmerald/40 rounded-lg p-3.5">
-          <div class="text-[10px] uppercase text-roiEmerald font-semibold">Modeled Annual Recovery (20%)</div>
-          <div class="text-lg font-bold font-mono text-white mt-0.5">${demo.recoverableAnnual}</div>
+          <div class="text-[10px] uppercase text-roiEmerald font-semibold">Modeled 60-Day Recovery</div>
+          <div class="text-lg font-bold font-mono text-white mt-0.5">${demo.recovery60d}</div>
         </div>
       `;
+
+      // Update Prescriptive Shop-Floor Action Box
+      document.getElementById('demoActionBox').innerHTML = `
+        <div class="p-2 rounded-lg bg-roiEmerald/20 text-roiEmerald shrink-0 mt-0.5">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-roiEmerald mb-0.5">Prescriptive Shop-Floor Action (${demo.tag})</div>
+          <p class="text-xs text-gray-100 leading-relaxed">${demo.action}</p>
+        </div>
+      `;
+      lucide.createIcons();
 
       // Calculate cumulative % for Pareto
       const total = demo.paretoValues.reduce((a, b) => a + b, 0);
@@ -1650,8 +1696,8 @@
     // 6. TAB 4: CEO P&L & CLIENT ROI SIMULATOR
     // ---------------------------------------------------------
     function getMarginForPlant(n) {
-      // Reusable IP margin curve: Plant #1 (25%) -> #2 (34%) -> #3 (40%) -> #4 (46%) -> #5 (49%) -> stabilizes 52-54%
-      const baseCurve = [25, 34, 40, 46, 49, 51, 52, 53, 53.5, 54];
+      // Reusable IP margin curve: Plant #1 (25%) -> #2 (35%) -> #3 (41%) -> #4+ scaling to 48%–54%
+      const baseCurve = [25, 35, 41, 48, 50, 51.5, 52.5, 53, 53.5, 54];
       return n <= baseCurve.length ? baseCurve[n - 1] : 54;
     }
 
@@ -1800,6 +1846,7 @@
     // ---------------------------------------------------------
     function renderGtmAccordion() {
       const container = document.getElementById('gtmAccordion');
+      if (!container) return;
       container.innerHTML = gtmPlays.map((g, i) => `
         <div class="bg-[#12161C] border border-borderSubtle rounded-xl overflow-hidden">
           <button onclick="toggleAccordion(${i})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#181D24] transition-colors">
@@ -1833,10 +1880,10 @@
           : 'risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white';
       });
 
+      const grid = document.getElementById('riskGrid');
+      if (!grid) return;
       const list = category === 'all' ? riskItems : riskItems.filter(r => r.category === category);
-      document.getElementById('riskGrid').innerHTML = list.map(r => `
-        <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5 flex flex-col justify-between">
-          <div>
+      grid.innerHTML = list.map(r => `
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="text-[11px] font-mono uppercase text-gray-400">${r.category} Risk</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${r.sevColor}">${r.severity}</span>
@@ -1856,15 +1903,19 @@
     // 8. INITIALIZE DASHBOARD ON LOAD
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      renderBigFourChart();
-      renderDivergenceChart();
-      renderClusters();
-      filterGapMatrix('all');
-      renderSprintStepper();
-      renderGtmAccordion();
-      filterRiskCards('all');
-      updateFinancialModels();
+      try {
+        lucide.createIcons();
+        renderBigFourChart();
+        renderDivergenceChart();
+        renderClusters();
+        filterGapMatrix('all');
+        renderSprintStepper();
+        renderGtmAccordion();
+        filterRiskCards('all');
+        updateFinancialModels();
+      } catch (err) {
+        console.error('Dashboard initialization error:', err);
+      }
     });
   </script>
 </body>
