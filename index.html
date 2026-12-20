@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Closing the Frugal AI Gap | PwC India (East Region – Kolkata)</title>
+  <title>INDUS | Closing the Frugal AI Gap — PwC India (East Region – Kolkata)</title>
 
-  <!-- Fonts: Inter for executive UI, JetBrains Mono for financial metrics -->
+  <!-- Fonts: Inter for executive UI, JetBrains Mono for financial & CAD metrics -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,14 +22,15 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            bgBase: '#0F1216',
-            bgCard: '#181D24',
-            bgCardHover: '#1E242D',
-            borderSubtle: '#2A323D',
+            bgBase: '#081526',
+            bgCard: 'rgba(12, 27, 46, 0.84)',
+            bgCardHover: 'rgba(18, 39, 66, 0.90)',
+            borderSubtle: 'rgba(96, 165, 250, 0.24)',
             pwcOrange: '#D04A02',
             pwcAmber: '#EB8C00',
             roiEmerald: '#10B981',
             riskCrimson: '#EF4444',
+            bpCyan: '#38BDF8',
           }
         }
       }
@@ -42,11 +43,71 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* Deep Architectural / Industrial Blueprint Canvas */
     body {
-      background-color: #0F1216;
+      background: linear-gradient(145deg, #081526 0%, #0A1B30 50%, #0C1E35 100%);
+      background-attachment: fixed;
       color: #F3F4F6;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
+    }
+
+    /* Layer A: Precision CSS Drafting Grid */
+    .blueprint-grid-layer {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.13) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+    }
+
+    /* Blueprint-Navy Glassmorphism Surfaces */
+    .bp-glass {
+      background: rgba(12, 27, 46, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      box-shadow: 0 8px 32px rgba(4, 11, 22, 0.45), inset 0 1px 0 rgba(147, 197, 253, 0.08);
+    }
+
+    .bp-glass-inner {
+      background: rgba(8, 20, 36, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.20);
+    }
+
+    /* Technical CAD Corner Brackets for KPI & Hero Cards */
+    .cad-corners {
+      position: relative;
+    }
+    .cad-corners::before,
+    .cad-corners::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: rgba(56, 189, 248, 0.55);
+      transition: border-color 0.2s ease;
+    }
+    .cad-corners::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid rgba(56, 189, 248, 0.55);
+      border-left: 2px solid rgba(56, 189, 248, 0.55);
+      border-top-left-radius: 0.75rem;
+    }
+    .cad-corners::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+      border-right: 2px solid rgba(56, 189, 248, 0.55);
+      border-bottom-right-radius: 0.75rem;
+    }
+    .cad-corners:hover::before,
+    .cad-corners:hover::after {
+      border-color: rgba(235, 140, 0, 0.85);
     }
 
     /* Custom Range Sliders */
@@ -55,7 +116,7 @@
       appearance: none;
       width: 100%;
       height: 6px;
-      background: #2A323D;
+      background: rgba(56, 189, 248, 0.22);
       border-radius: 999px;
       outline: none;
     }
@@ -80,9 +141,9 @@
 
     /* Subtle Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0F1216; }
-    ::-webkit-scrollbar-thumb { background: #2A323D; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3E4856; }
+    ::-webkit-scrollbar-track { background: #081526; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.28); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
 
     /* Smooth Tab Fade */
     .tab-panel {
@@ -95,19 +156,19 @@
 
     /* Data Integrity Badges */
     .badge-published {
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(56, 189, 248, 0.14);
       color: #93C5FD;
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
     }
     .badge-modeled {
-      background: rgba(235, 140, 0, 0.14);
+      background: rgba(235, 140, 0, 0.15);
       color: #FCD34D;
-      border: 1px solid rgba(235, 140, 0, 0.35);
+      border: 1px solid rgba(235, 140, 0, 0.38);
     }
     .badge-synthetic {
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.15);
       color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.38);
     }
 
     /* Print / Executive Summary Styles */
@@ -116,14 +177,19 @@
         background: #FFFFFF !important;
         color: #111827 !important;
       }
-      .no-print {
+      .no-print,
+      .blueprint-bg-wrapper {
         display: none !important;
       }
       .print-only-block {
         display: block !important;
       }
-      .print-card {
+      .print-card,
+      .bp-glass,
+      .bp-glass-inner {
         background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
         border: 1px solid #D1D5DB !important;
         color: #111827 !important;
         break-inside: avoid;
@@ -134,28 +200,339 @@
       .print-border {
         border-color: #D1D5DB !important;
       }
+      .print-dark-text {
+        color: #0F294A !important;
+      }
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- ========================================================= -->
+  <!-- FIXED MULTI-LAYERED INDUSTRIAL AREA BLUEPRINT BACKGROUND  -->
+  <!-- ========================================================= -->
+  <div class="blueprint-bg-wrapper fixed inset-0 z-0 pointer-events-none overflow-hidden select-none no-print" aria-hidden="true">
+    <!-- Layer A: Precision CSS Drafting Grid -->
+    <div class="absolute inset-0 blueprint-grid-layer"></div>
+
+    <!-- Subtle Radial Vignette for Center Focus -->
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, transparent 30%, rgba(4, 12, 24, 0.55) 100%);"></div>
+
+    <!-- Layer B: Full-Viewport Inline SVG Industrial Area Blueprint Schematic -->
+    <svg class="absolute inset-0 w-full h-full opacity-[0.21]" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Structural Hatching Pattern -->
+        <pattern id="bpHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.45" />
+        </pattern>
+        <!-- Dimension Arrowhead -->
+        <marker id="dimArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8" />
+        </marker>
+      </defs>
+
+      <!-- Outer Technical Drawing Frame & Coordinate Rulers -->
+      <rect x="24" y="24" width="1872" height="1032" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.55" />
+      <rect x="32" y="32" width="1856" height="1016" fill="none" stroke="#38BDF8" stroke-width="0.6" stroke-dasharray="8 4" stroke-opacity="0.4" />
+
+      <!-- Edge Coordinate Ticks & Registration Crosshairs -->
+      <g stroke="#38BDF8" stroke-width="0.8" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">
+        <!-- Top Ruler -->
+        <line x1="320" y1="24" x2="320" y2="38" /><text x="325" y="42">X-01</text>
+        <line x1="640" y1="24" x2="640" y2="38" /><text x="645" y="42">X-02</text>
+        <line x1="960" y1="24" x2="960" y2="42" /><text x="966" y="42">CL-00</text>
+        <line x1="1280" y1="24" x2="1280" y2="38" /><text x="1285" y="42">X-03</text>
+        <line x1="1600" y1="24" x2="1600" y2="38" /><text x="1605" y="42">X-04</text>
+        <!-- Left Ruler -->
+        <line x1="24" y1="270" x2="38" y2="270" /><text x="42" y="274">Y-A</text>
+        <line x1="24" y1="540" x2="42" y2="540" /><text x="46" y="544">Y-B</text>
+        <line x1="24" y1="810" x2="38" y2="810" /><text x="42" y="814">Y-C</text>
+        <!-- Registration Crosshairs -->
+        <g stroke-opacity="0.7">
+          <circle cx="960" cy="540" r="14" fill="none" />
+          <line x1="938" y1="540" x2="982" y2="540" />
+          <line x1="960" y1="518" x2="960" y2="562" />
+        </g>
+      </g>
+
+      <!-- Dotted Axis Centerlines -->
+      <g stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="16 6 3 6" stroke-opacity="0.45">
+        <line x1="40" y1="540" x2="1880" y2="540" />
+        <line x1="960" y1="40" x2="960" y2="1040" />
+        <line x1="490" y1="90" x2="490" y2="960" />
+        <line x1="1420" y1="90" x2="1420" y2="960" />
+      </g>
+
+      <!-- ===================================== -->
+      <!-- INDUSTRIAL FACTORY FLOORPLAN ZONES    -->
+      <!-- ===================================== -->
+      <g stroke="#38BDF8" fill="none">
+        <!-- ZONE 1: ASSEMBLY BAY A (Upper Left) -->
+        <rect x="110" y="120" width="440" height="250" stroke-width="1.5" />
+        <rect x="118" y="128" width="424" height="234" fill="url(#bpHatch)" stroke-width="0.6" stroke-opacity="0.6" />
+        <!-- Overhead Crane Rails -->
+        <line x1="110" y1="175" x2="550" y2="175" stroke-width="1" stroke-dasharray="6 4" />
+        <line x1="110" y1="315" x2="550" y2="315" stroke-width="1" stroke-dasharray="6 4" />
+        <!-- Workstations -->
+        <rect x="150" y="200" width="75" height="90" stroke-width="1" />
+        <rect x="260" y="200" width="75" height="90" stroke-width="1" />
+        <rect x="370" y="200" width="75" height="90" stroke-width="1" />
+        <text x="130" y="152" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">ASSEMBLY BAY A // SEC A-A</text>
+        <text x="156" y="248" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9">STN-01</text>
+        <text x="266" y="248" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9">STN-02</text>
+        <text x="376" y="248" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9">STN-03</text>
+
+        <!-- ZONE 2: CNC & GRINDING CELL (Center Left) -->
+        <rect x="110" y="430" width="480" height="280" stroke-width="1.5" />
+        <rect x="145" y="475" width="120" height="80" stroke-width="1.2" />
+        <circle cx="205" cy="515" r="24" stroke-width="1" />
+        <circle cx="205" cy="515" r="8" stroke-width="0.8" />
+        <rect x="300" y="475" width="120" height="80" stroke-width="1.2" />
+        <circle cx="360" cy="515" r="24" stroke-width="1" />
+        <rect x="455" y="475" width="100" height="190" fill="url(#bpHatch)" stroke-width="1" />
+        <text x="130" y="458" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">CNC &amp; GRINDING CELL // BAY-04</text>
+        <text x="150" y="610" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">TOL ±0.02mm // Ra &lt; 0.8µm</text>
+        <text x="150" y="630" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">Ø420mm SPINDLE ENVELOPE</text>
+
+        <!-- CONVEYOR ROUTING CORRIDOR -->
+        <path d="M 550 245 L 720 245 L 720 560 L 1160 560 L 1160 320 L 1320 320" stroke-width="2" stroke-dasharray="10 6" />
+        <path d="M 550 265 L 700 265 L 700 580 L 1180 580 L 1180 340 L 1320 340" stroke-width="1" />
+        <text x="745" y="548" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">AUTOMATED CONVEYOR ROUTING // LINE-02</text>
+
+        <!-- ZONE 3: FOUNDRY MELT SHOP (Upper Center-Right) -->
+        <rect x="780" y="130" width="460" height="270" stroke-width="1.5" />
+        <!-- Induction Furnaces -->
+        <circle cx="890" cy="265" r="56" stroke-width="1.4" />
+        <circle cx="890" cy="265" r="42" stroke-width="0.8" stroke-dasharray="4 3" />
+        <circle cx="1050" cy="265" r="56" stroke-width="1.4" />
+        <circle cx="1050" cy="265" r="42" stroke-width="0.8" stroke-dasharray="4 3" />
+        <text x="800" y="158" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">FOUNDRY MELT SHOP // ZONE-F2</text>
+        <text x="862" y="269" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">FURN-01</text>
+        <text x="1022" y="269" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">FURN-02</text>
+
+        <!-- ZONE 4: QA & METROLOGY LAB (Lower Center) -->
+        <rect x="650" y="690" width="420" height="220" stroke-width="1.5" />
+        <rect x="660" y="700" width="130" height="200" fill="url(#bpHatch)" stroke-width="0.8" />
+        <rect x="820" y="740" width="210" height="120" stroke-width="1" />
+        <text x="670" y="725" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">QA LAB &amp; NDT BAY</text>
+        <text x="838" y="805" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">CMM / RT-UT / PWHT LOGS</text>
+      </g>
+
+      <!-- ===================================== -->
+      <!-- TECHNICAL CAD DIMENSION LINES         -->
+      <!-- ===================================== -->
+      <g stroke="#38BDF8" stroke-width="1" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">
+        <!-- Top Dimension 145.0m -->
+        <line x1="110" y1="88" x2="1240" y2="88" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+        <line x1="110" y1="76" x2="110" y2="115" stroke-opacity="0.6" />
+        <line x1="1240" y1="76" x2="1240" y2="125" stroke-opacity="0.6" />
+        <rect x="625" y="76" width="84" height="22" fill="#081526" stroke="#38BDF8" stroke-width="0.8" />
+        <text x="642" y="91">145.0m</text>
+
+        <!-- Left Vertical Dimension -->
+        <line x1="78" y1="120" x2="78" y2="710" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+        <line x1="66" y1="120" x2="105" y2="120" stroke-opacity="0.6" />
+        <line x1="66" y1="710" x2="105" y2="710" stroke-opacity="0.6" />
+        <text x="66" y="425" transform="rotate(-90 66 425)">68.4m SPAN</text>
+      </g>
+
+      <!-- ===================================== -->
+      <!-- INTERLOCKING MECHANICAL GEARS         -->
+      <!-- ===================================== -->
+      <!-- Bottom-Right Large Precision Gear Wireframe -->
+      <g transform="translate(1660, 820)" stroke="#38BDF8" fill="none">
+        <circle cx="0" cy="0" r="165" stroke-width="1.2" stroke-dasharray="12 6" />
+        <circle cx="0" cy="0" r="142" stroke-width="1.6" />
+        <circle cx="0" cy="0" r="95" stroke-width="1" />
+        <circle cx="0" cy="0" r="42" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="18" stroke-width="1" />
+        <!-- Gear Teeth Spokes -->
+        <g stroke-width="1.2">
+          <line x1="-175" y1="0" x2="175" y2="0" stroke-dasharray="8 5" stroke-opacity="0.5" />
+          <line x1="0" y1="-175" x2="0" y2="175" stroke-dasharray="8 5" stroke-opacity="0.5" />
+          <rect x="-14" y="-162" width="28" height="20" />
+          <rect x="-14" y="142" width="28" height="20" />
+          <rect x="-162" y="-14" width="20" height="28" />
+          <rect x="142" y="-14" width="20" height="28" />
+          <g transform="rotate(45)">
+            <rect x="-14" y="-162" width="28" height="20" />
+            <rect x="-14" y="142" width="28" height="20" />
+            <rect x="-162" y="-14" width="20" height="28" />
+            <rect x="142" y="-14" width="20" height="28" />
+          </g>
+        </g>
+        <!-- Secondary Interlocking Pinion Gear -->
+        <g transform="translate(-195, -145)">
+          <circle cx="0" cy="0" r="82" stroke-width="1.2" stroke-dasharray="6 4" />
+          <circle cx="0" cy="0" r="68" stroke-width="1.4" />
+          <circle cx="0" cy="0" r="24" stroke-width="1.2" />
+          <line x1="-88" y1="0" x2="88" y2="0" stroke-opacity="0.5" />
+          <line x1="0" y1="-88" x2="0" y2="88" stroke-opacity="0.5" />
+        </g>
+      </g>
+
+      <!-- Upper-Right Mechanical Gear Schematic -->
+      <g transform="translate(1680, 210)" stroke="#38BDF8" fill="none">
+        <circle cx="0" cy="0" r="108" stroke-width="1.1" stroke-dasharray="8 5" />
+        <circle cx="0" cy="0" r="90" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="52" stroke-width="0.9" />
+        <circle cx="0" cy="0" r="20" stroke-width="1.2" />
+        <line x1="-118" y1="0" x2="118" y2="0" stroke-opacity="0.45" />
+        <line x1="0" y1="-118" x2="0" y2="118" stroke-opacity="0.45" />
+        <text x="-48" y="128" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">Ø420mm PITCH</text>
+      </g>
+
+      <!-- ===================================== -->
+      <!-- ARCHITECTURAL COMPASS ROSE            -->
+      <!-- ===================================== -->
+      <g transform="translate(1280, 820)" stroke="#38BDF8" fill="none">
+        <circle cx="0" cy="0" r="48" stroke-width="1" stroke-dasharray="4 3" />
+        <circle cx="0" cy="0" r="36" stroke-width="0.8" />
+        <polygon points="0,-54 9,-10 0,-18 -9,-10" fill="#38BDF8" fill-opacity="0.45" />
+        <polygon points="0,54 9,10 0,18 -9,10" stroke-width="0.9" />
+        <polygon points="54,0 10,9 18,0 10,-9" stroke-width="0.9" />
+        <polygon points="-54,0 -10,9 -18,0 -10,-9" stroke-width="0.9" />
+        <text x="-4" y="-60" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">N</text>
+        <text x="-4" y="70" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">S</text>
+        <text x="62" y="4" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">E</text>
+        <text x="-72" y="4" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">W</text>
+      </g>
+
+      <!-- ===================================== -->
+      <!-- ENGINEERING TITLE BLOCK WATERMARK     -->
+      <!-- ===================================== -->
+      <g transform="translate(1410, 972)" stroke="#38BDF8" fill="none">
+        <rect x="0" y="0" width="465" height="62" stroke-width="1.2" fill="#081526" fill-opacity="0.55" />
+        <line x1="0" y1="30" x2="465" y2="30" stroke-width="0.8" />
+        <line x1="255" y1="0" x2="255" y2="62" stroke-width="0.8" />
+        <text x="12" y="20" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">DWG NO: INDUS-KOL-2026</text>
+        <text x="268" y="20" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">REV 2.4 // SCALE 1:250</text>
+        <text x="12" y="50" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">EAST INDIA MFG // FRUGAL AI ARCH</text>
+        <text x="268" y="50" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10">PwC INDIA • KOLKATA</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- REUSABLE INDUS LOGO SVG SYMBOL DEFINITION                 -->
+  <!-- ========================================================= -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="indus-logo-emblem" viewBox="0 0 120 120">
+        <!-- Multi-Faceted 12-Tooth Industrial Gear Wheel -->
+        <!-- Orange/Amber Facets (Left & Top-Left & Bottom-Left) -->
+        <g stroke="none">
+          <!-- Gear Outer Teeth (12 teeth around center 60,60) -->
+          <polygon points="53,4 67,4 70,17 50,17" fill="#F59E0B" />
+          <polygon points="82,11 94,18 89,30 74,21" fill="#0284C7" />
+          <polygon points="103,31 110,43 99,51 90,36" fill="#0EA5E9" />
+          <polygon points="116,53 116,67 103,70 103,50" fill="#EA580C" />
+          <polygon points="109,82 102,94 90,89 99,74" fill="#0F294A" />
+          <polygon points="89,103 77,110 69,99 84,90" fill="#0284C7" />
+          <polygon points="67,116 53,116 50,103 70,103" fill="#EA580C" />
+          <polygon points="38,109 26,102 31,90 46,99" fill="#F59E0B" />
+          <polygon points="17,89 10,77 21,69 30,84" fill="#0EA5E9" />
+          <polygon points="4,67 4,53 17,50 17,70" fill="#1E3A8A" />
+          <polygon points="11,38 18,26 30,31 21,46" fill="#FB923C" />
+          <polygon points="31,17 43,10 51,21 36,30" fill="#F59E0B" />
+
+          <!-- Faceted Gear Ring Body -->
+          <path d="M60,15 A45,45 0 0,1 105,60 L60,60 Z" fill="#0284C7" />
+          <path d="M105,60 A45,45 0 0,1 60,105 L60,60 Z" fill="#1E3A8A" />
+          <path d="M60,105 A45,45 0 0,1 15,60 L60,60 Z" fill="#EA580C" />
+          <path d="M15,60 A45,45 0 0,1 60,15 L60,60 Z" fill="#F59E0B" />
+          <!-- Secondary Geometric Facet Triangles -->
+          <polygon points="60,15 88,24 60,60" fill="#0EA5E9" />
+          <polygon points="105,60 92,89 60,60" fill="#0F294A" />
+          <polygon points="60,105 32,96 60,60" fill="#FB923C" />
+          <polygon points="15,60 28,31 60,60" fill="#EA580C" />
+        </g>
+
+        <!-- White-Ringed Circular Aperture -->
+        <circle cx="60" cy="60" r="37" fill="#FFFFFF" />
+        <clipPath id="indusApertureClip">
+          <circle cx="60" cy="60" r="33.5" />
+        </clipPath>
+
+        <g clip-path="url(#indusApertureClip)">
+          <!-- Top Half: Light Sky Backdrop + Industrial Factory Skyline -->
+          <rect x="24" y="24" width="72" height="36" fill="#F8FAFC" />
+          <!-- Sawtooth Factory Roofs & Smokestack in Orange & Blue Geometric Blocks -->
+          <polygon points="30,60 30,44 37,44 37,60" fill="#EA580C" />
+          <polygon points="39,60 39,40 49,33 49,60" fill="#0F294A" />
+          <polygon points="49,60 49,40 59,33 59,60" fill="#F59E0B" />
+          <polygon points="59,60 59,40 69,33 69,60" fill="#0EA5E9" />
+          <!-- Prominent Smokestack / Chimney -->
+          <polygon points="72,60 74,28 82,28 84,60" fill="#EA580C" />
+          <rect x="74" y="28" width="8" height="4" fill="#F59E0B" />
+          <rect x="70" y="47" width="16" height="13" fill="#0F294A" />
+          <!-- White Factory Window Bar -->
+          <rect x="43" y="46" width="22" height="3.5" fill="#FFFFFF" />
+
+          <!-- Bottom Half: Deep Navy Semicircle with Microchip & Circuit Traces -->
+          <rect x="24" y="58" width="72" height="40" fill="#0B1F3A" />
+
+          <!-- Circuit Board Traces & Terminal Dots (Cyan-Blue & Orange) -->
+          <g stroke-width="1.8" stroke-linecap="round" fill="none">
+            <!-- Left Traces -->
+            <polyline points="48,68 38,68 34,63" stroke="#0EA5E9" />
+            <circle cx="33" cy="62" r="2" fill="#0EA5E9" />
+            <polyline points="48,74 33,74" stroke="#38BDF8" />
+            <circle cx="31" cy="74" r="2" fill="#38BDF8" />
+            <polyline points="48,80 39,80 35,85" stroke="#F59E0B" />
+            <circle cx="34" cy="86" r="2" fill="#F59E0B" />
+
+            <!-- Right Traces -->
+            <polyline points="72,68 82,68 86,63" stroke="#FFFFFF" />
+            <circle cx="87" cy="62" r="2" fill="#FFFFFF" />
+            <polyline points="72,74 87,74" stroke="#0EA5E9" />
+            <circle cx="89" cy="74" r="2" fill="#0EA5E9" />
+            <polyline points="72,80 81,80 85,85" stroke="#EA580C" />
+            <circle cx="86" cy="86" r="2" fill="#EA580C" />
+
+            <!-- Top Pins -->
+            <line x1="54" y1="62" x2="54" y2="57" stroke="#38BDF8" />
+            <line x1="60" y1="62" x2="60" y2="57" stroke="#FFFFFF" />
+            <line x1="66" y1="62" x2="66" y2="57" stroke="#F59E0B" />
+
+            <!-- Bottom Pins -->
+            <line x1="54" y1="86" x2="54" y2="92" stroke="#0EA5E9" />
+            <line x1="60" y1="86" x2="60" y2="92" stroke="#38BDF8" />
+            <line x1="66" y1="86" x2="66" y2="92" stroke="#EA580C" />
+          </g>
+
+          <!-- Centered White-Outlined Square Microchip / CPU -->
+          <rect x="48" y="62" width="24" height="24" rx="3.5" fill="#0F294A" stroke="#FFFFFF" stroke-width="2.2" />
+          <!-- Diagonal Cyan Chip Sheen -->
+          <polygon points="49,63 71,63 49,85" fill="#0284C7" fill-opacity="0.35" />
+          <!-- Ascending 3-Node Analytics Line Graph Inside CPU -->
+          <polyline points="52,79 58,72 63,75 68,68" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="58" cy="72" r="2" fill="#38BDF8" />
+          <circle cx="63" cy="75" r="2" fill="#F59E0B" />
+          <circle cx="68" cy="68" r="2.2" fill="#FFFFFF" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
 
   <!-- Mobile Sidebar Overlay -->
-  <div id="mobileOverlay" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden no-print" onclick="toggleMobileSidebar()"></div>
+  <div id="mobileOverlay" class="fixed inset-0 bg-black/75 z-40 hidden lg:hidden no-print" onclick="toggleMobileSidebar()"></div>
 
-  <div class="flex flex-1 min-h-screen">
+  <div class="flex flex-1 min-h-screen relative z-10">
     <!-- Sticky Left Sidebar Navigation -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#13171D] border-r border-borderSubtle flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bp-glass border-r border-borderSubtle flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
       <div>
-        <!-- Brand Header -->
-        <div class="p-5 border-b border-borderSubtle flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-pwcOrange to-pwcAmber flex items-center justify-center shadow-lg shadow-pwcOrange/20">
-              <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+        <!-- Brand Header with INDUS Logo -->
+        <div class="p-4 border-b border-borderSubtle flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#081526]/90 border border-bpCyan/35 p-1 flex items-center justify-center shadow-lg shadow-bpCyan/10">
+              <svg class="w-full h-full"><use href="#indus-logo-emblem"></use></svg>
             </div>
-            <div>
-              <div class="text-xs font-bold tracking-wider uppercase text-pwcAmber">PwC India • East</div>
-              <div class="text-sm font-bold text-white leading-tight">Frugal AI Case</div>
+            <div class="min-w-0">
+              <div class="text-base font-extrabold tracking-[0.16em] text-white leading-none">INDUS</div>
+              <div class="text-[9px] font-semibold tracking-[0.14em] uppercase text-bpCyan mt-1">Digital Transformation</div>
+              <div class="text-[10px] font-medium text-pwcAmber truncate mt-0.5">PwC India • East • Frugal AI Case</div>
             </div>
           </div>
           <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-bgCard">
@@ -165,51 +542,54 @@
 
         <!-- Navigation Links -->
         <nav class="p-3 space-y-1.5" id="sidebarNav">
-          <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-pwcOrange/15 text-white border border-pwcOrange/40">
+          <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-pwcOrange/20 text-white border border-pwcOrange/50">
             <i data-lucide="compass" class="w-4 h-4 text-pwcAmber shrink-0"></i>
             <div>
               <div class="leading-tight">1. Executive Overview</div>
-              <div class="text-[11px] text-gray-400 font-normal">The Problem & Missing Link</div>
+              <div class="text-[11px] text-gray-400 font-normal">The Problem &amp; Missing Link</div>
             </div>
           </button>
 
-          <button onclick="switchTab('clusters')" data-tab="clusters" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCard hover:text-white border border-transparent">
+          <button onclick="switchTab('clusters')" data-tab="clusters" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCardHover hover:text-white border border-transparent">
             <i data-lucide="map-pin" class="w-4 h-4 text-gray-400 shrink-0"></i>
             <div>
-              <div class="leading-tight">2. Market Gap & Clusters</div>
+              <div class="leading-tight">2. Market Gap &amp; Clusters</div>
               <div class="text-[11px] text-gray-400 font-normal">Where the Value Sits</div>
             </div>
           </button>
 
-          <button onclick="switchTab('solution')" data-tab="solution" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCard hover:text-white border border-transparent">
+          <button onclick="switchTab('solution')" data-tab="solution" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCardHover hover:text-white border border-transparent">
             <i data-lucide="cpu" class="w-4 h-4 text-gray-400 shrink-0"></i>
             <div>
-              <div class="leading-tight">3. 60-Day Solution & Demo</div>
+              <div class="leading-tight">3. 60-Day Solution &amp; Demo</div>
               <div class="text-[11px] text-gray-400 font-normal">How It Works (Live)</div>
             </div>
           </button>
 
-          <button onclick="switchTab('financials')" data-tab="financials" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCard hover:text-white border border-transparent">
+          <button onclick="switchTab('financials')" data-tab="financials" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCardHover hover:text-white border border-transparent">
             <i data-lucide="calculator" class="w-4 h-4 text-gray-400 shrink-0"></i>
             <div>
-              <div class="leading-tight">4. CEO P&L & ROI Model</div>
+              <div class="leading-tight">4. CEO P&amp;L &amp; ROI Model</div>
               <div class="text-[11px] text-gray-400 font-normal">Interactive Financial Sim</div>
             </div>
           </button>
 
-          <button onclick="switchTab('gtm')" data-tab="gtm" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCard hover:text-white border border-transparent">
+          <button onclick="switchTab('gtm')" data-tab="gtm" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCardHover hover:text-white border border-transparent">
             <i data-lucide="shield-check" class="w-4 h-4 text-gray-400 shrink-0"></i>
             <div>
-              <div class="leading-tight">5. GTM & Risk Guardrails</div>
-              <div class="text-[11px] text-gray-400 font-normal">Execution & Brand Trust</div>
+              <div class="leading-tight">5. GTM &amp; Risk Guardrails</div>
+              <div class="text-[11px] text-gray-400 font-normal">Execution &amp; Brand Trust</div>
             </div>
           </button>
         </nav>
       </div>
 
       <!-- Data Integrity Legend -->
-      <div class="p-4 border-t border-borderSubtle bg-[#0F1216]/60">
-        <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-2.5">Data Integrity Tagging</div>
+      <div class="p-4 border-t border-borderSubtle bg-[#081526]/70">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-bpCyan">Data Integrity Tagging</span>
+          <span class="text-[9px] font-mono text-gray-400">REV 2.4</span>
+        </div>
         <div class="space-y-2 text-[11px]">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
@@ -227,27 +607,46 @@
     <!-- Main Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Executive Header -->
-      <header class="sticky top-0 z-30 bg-[#0F1216]/90 backdrop-blur-md border-b border-borderSubtle px-4 sm:px-6 lg:px-8 py-4 no-print">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start sm:items-center gap-3">
-            <button onclick="toggleMobileSidebar()" class="lg:hidden mt-0.5 p-2 rounded-lg bg-bgCard border border-borderSubtle text-gray-300 hover:text-white">
+      <header class="sticky top-0 z-30 bp-glass border-b border-borderSubtle px-4 sm:px-6 lg:px-8 py-3.5 no-print">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg bp-glass-inner text-gray-300 hover:text-white shrink-0">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-            <div>
+
+            <!-- Full INDUS Logo Lockup in Top Header -->
+            <div class="hidden sm:flex items-center gap-2.5 pr-3.5 border-r border-borderSubtle shrink-0">
+              <div class="w-10 h-10 rounded-lg bg-[#081526]/90 border border-bpCyan/35 p-1 flex items-center justify-center">
+                <svg class="w-full h-full"><use href="#indus-logo-emblem"></use></svg>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold tracking-[0.18em] text-white leading-none">INDUS</div>
+                <div class="text-[8px] font-semibold tracking-[0.12em] uppercase text-bpCyan mt-0.5">Digital Transformation</div>
+              </div>
+            </div>
+
+            <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-pwcAmber">CEO Strategy Case • PwC India (Kolkata)</span>
-                <span class="text-gray-600 hidden sm:inline">•</span>
-                <span class="text-[11px] text-gray-400 hidden sm:inline">Target: ₹50 Cr – ₹500 Cr East India Manufacturing</span>
+                <span class="text-bpCyan/40 hidden sm:inline">|</span>
+                <span class="text-[11px] text-gray-300 hidden sm:inline">Target: ₹50 Cr – ₹500 Cr East India Manufacturing</span>
               </div>
-              <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+              <h1 class="text-base sm:text-lg font-bold text-white tracking-tight mt-0.5 leading-snug">
                 Closing the Frugal AI Gap: Capturing Eastern India's Mid-Market Manufacturing Opportunity
               </h1>
             </div>
           </div>
 
-          <!-- Summary / Print View Controls -->
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="printViewToggleBtn" onclick="togglePrintView()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-bgCard hover:bg-bgCardHover border border-borderSubtle text-xs font-semibold text-gray-200 transition-colors">
+          <!-- Right Controls: INDUS Powered Badge + Summary / Print View -->
+          <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+            <!-- Technical INDUS POWERED Blueprint Badge -->
+            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#081526]/85 border border-bpCyan/40 text-[10px] font-mono tracking-wider text-bpCyan">
+              <span class="w-1.5 h-1.5 rounded-full bg-roiEmerald animate-pulse"></span>
+              <span class="font-bold text-white">INDUS</span>
+              <span class="text-bpCyan/80">POWERED</span>
+            </div>
+
+            <button id="printViewToggleBtn" onclick="togglePrintView()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bp-glass-inner hover:bg-bgCardHover text-xs font-semibold text-gray-100 transition-colors">
               <i data-lucide="file-text" class="w-4 h-4 text-pwcAmber"></i>
               <span id="printViewBtnLabel">Summary / Print View</span>
             </button>
@@ -269,9 +668,9 @@
           <!-- Top 4 KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <!-- KPI 1 -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col justify-between hover:border-gray-600 transition-colors">
+            <div class="bp-glass cad-corners rounded-xl p-5 flex flex-col justify-between hover:border-bpCyan/50 transition-colors">
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-medium text-gray-400">PwC Global FY26 Growth</span>
+                <span class="text-xs font-medium text-gray-300">PwC Global FY26 Growth</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
               </div>
               <div>
@@ -279,29 +678,29 @@
                   <span class="text-2xl font-bold font-mono text-white">US$60.2B</span>
                   <span class="text-sm font-bold font-mono text-pwcAmber">+3.5%</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-1.5">Local-currency growth — <span class="text-riskCrimson font-medium">slowest among Big Four</span> (EY 4.7%, KPMG 4.3%, Deloitte 3.8%).</p>
+                <p class="text-xs text-gray-300 mt-1.5">Local-currency growth — <span class="text-riskCrimson font-medium">slowest among Big Four</span> (EY 4.7%, KPMG 4.3%, Deloitte 3.8%).</p>
               </div>
             </div>
 
             <!-- KPI 2 -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col justify-between hover:border-gray-600 transition-colors">
+            <div class="bp-glass cad-corners rounded-xl p-5 flex flex-col justify-between hover:border-bpCyan/50 transition-colors">
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-medium text-gray-400">APAC Growth Engine</span>
+                <span class="text-xs font-medium text-gray-300">APAC Growth Engine</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
               </div>
               <div>
                 <div class="flex items-baseline gap-2">
                   <span class="text-2xl font-bold font-mono text-roiEmerald">+7.7%</span>
-                  <span class="text-sm font-mono text-gray-300">(US$9.4B)</span>
+                  <span class="text-sm font-mono text-gray-200">(US$9.4B)</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-1.5">Rebounded sharply vs. EMEA (<span class="font-mono text-gray-300">+0.7%</span>); India is critical as Greater China contracts.</p>
+                <p class="text-xs text-gray-300 mt-1.5">Rebounded sharply vs. EMEA (<span class="font-mono text-gray-200">+0.7%</span>); India is critical as Greater China contracts.</p>
               </div>
             </div>
 
             <!-- KPI 3 -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col justify-between hover:border-gray-600 transition-colors">
+            <div class="bp-glass cad-corners rounded-xl p-5 flex flex-col justify-between hover:border-bpCyan/50 transition-colors">
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-medium text-gray-400">Manufacturing AI Paradox</span>
+                <span class="text-xs font-medium text-gray-300">Manufacturing AI Paradox</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
               </div>
               <div>
@@ -310,21 +709,21 @@
                   <span class="text-xs text-gray-400">Priority vs.</span>
                   <span class="text-xl font-bold font-mono text-riskCrimson">60.6/100</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-1.5">Ranked <span class="text-riskCrimson font-medium">dead last</span> in PwC India AI Index (0 Leader firms; Execution pillar 15.1/25).</p>
+                <p class="text-xs text-gray-300 mt-1.5">Ranked <span class="text-riskCrimson font-medium">dead last</span> in PwC India AI Index (0 Leader firms; Execution pillar 15.1/25).</p>
               </div>
             </div>
 
             <!-- KPI 4 -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col justify-between hover:border-gray-600 transition-colors">
+            <div class="bp-glass cad-corners rounded-xl p-5 flex flex-col justify-between hover:border-bpCyan/50 transition-colors">
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-medium text-gray-400">MSME Mfg AI Prize (2035)</span>
+                <span class="text-xs font-medium text-gray-300">MSME Mfg AI Prize (2035)</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
               </div>
               <div>
                 <div class="flex items-baseline gap-2">
                   <span class="text-2xl font-bold font-mono text-roiEmerald">$135.6B–$149.9B</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-1.5">MSMEs drive <span class="font-mono text-gray-200">35.4%</span> of India's Mfg GVA & <span class="font-mono text-gray-200">48.58%</span> of exports via Frugal AI.</p>
+                <p class="text-xs text-gray-300 mt-1.5">MSMEs drive <span class="font-mono text-gray-100">35.4%</span> of India's Mfg GVA &amp; <span class="font-mono text-gray-100">48.58%</span> of exports via Frugal AI.</p>
               </div>
             </div>
           </div>
@@ -332,11 +731,11 @@
           <!-- Charts Row: Big Four Benchmark & PwC Divergence -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Chart 1A -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
+            <div class="bp-glass rounded-xl p-5">
               <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <h2 class="text-sm font-bold text-white">Big Four FY26 Local-Currency Growth Benchmark</h2>
-                  <p class="text-xs text-gray-400">PwC trails peers on top-line growth, raising urgency for net-new APAC wedges</p>
+                  <p class="text-xs text-gray-300">PwC trails peers on top-line growth, raising urgency for net-new APAC wedges</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-published">2026 Published Data</span>
               </div>
@@ -346,16 +745,16 @@
             </div>
 
             <!-- Chart 1B -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
+            <div class="bp-glass rounded-xl p-5">
               <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <h2 class="text-sm font-bold text-white">PwC FY26 Growth Divergence</h2>
-                  <p class="text-xs text-gray-400">Toggle between Regional and Service-Line performance</p>
+                  <p class="text-xs text-gray-300">Toggle between Regional and Service-Line performance</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <div class="inline-flex bg-[#0F1216] p-1 rounded-lg border border-borderSubtle">
+                  <div class="inline-flex bg-[#081526]/90 p-1 rounded-lg border border-borderSubtle">
                     <button id="btnDivRegion" onclick="toggleDivergenceChart('region')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-pwcOrange text-white transition-colors">By Region</button>
-                    <button id="btnDivService" onclick="toggleDivergenceChart('service')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-gray-400 hover:text-white transition-colors">By Service Line</button>
+                    <button id="btnDivService" onclick="toggleDivergenceChart('service')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-colors">By Service Line</button>
                   </div>
                 </div>
               </div>
@@ -366,39 +765,39 @@
           </div>
 
           <!-- Interactive 3-Column Visual Flow Diagram: THE MISSING LINK -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass cad-corners rounded-xl p-6">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
               <div>
                 <h2 class="text-base font-bold text-white flex items-center gap-2">
                   <i data-lucide="git-merge" class="w-4 h-4 text-pwcAmber"></i>
                   The Strategic "Missing Link" in Eastern India
                 </h2>
-                <p class="text-xs text-gray-400 mt-0.5">How PwC India's own 2026 research exposes a commercial blind spot—and the productized wedge that closes it</p>
+                <p class="text-xs text-gray-300 mt-0.5">How PwC India's own 2026 research exposes a commercial blind spot—and the productized wedge that closes it</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
               <!-- Col 1: Thought Leadership -->
-              <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5 flex flex-col justify-between relative">
+              <div class="bp-glass-inner rounded-xl p-5 flex flex-col justify-between relative">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">1. Thought Leadership</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-bpCyan">1. Thought Leadership</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] badge-published">2026 Published Data</span>
                   </div>
-                  <h3 class="text-sm font-bold text-white mb-2">PwC India 2026 AI Vision & 3A2I Framework</h3>
-                  <ul class="space-y-2 text-xs text-gray-300">
+                  <h3 class="text-sm font-bold text-white mb-2">PwC India 2026 AI Vision &amp; 3A2I Framework</h3>
+                  <ul class="space-y-2 text-xs text-gray-200">
                     <li class="flex items-start gap-2">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0"></i>
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-bpCyan mt-0.5 shrink-0"></i>
                       <span><strong>59%</strong> of Indian manufacturers (vs. 52% globally) cite AI as #1 strategic tech (Jul 2026).</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0"></i>
-                      <span>Top priorities: Data Capture, Quality Assurance & Forecasting.</span>
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-bpCyan mt-0.5 shrink-0"></i>
+                      <span>Top priorities: Data Capture, Quality Assurance &amp; Forecasting.</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0"></i>
-                      <span>PwC–ORF <strong>3A2I Framework</strong> (Access, Acceptance, Assimilation, Implementation, Institutionalisation) bets on frugal AI & small models.</span>
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-bpCyan mt-0.5 shrink-0"></i>
+                      <span>PwC–ORF <strong>3A2I Framework</strong> (Access, Acceptance, Assimilation, Implementation, Institutionalisation) bets on frugal AI &amp; small models.</span>
                     </li>
                   </ul>
                 </div>
@@ -424,7 +823,7 @@
                     </li>
                     <li class="flex items-start gap-2">
                       <i data-lucide="x-circle" class="w-3.5 h-3.5 text-riskCrimson mt-0.5 shrink-0"></i>
-                      <span><strong>Ticket Mismatch:</strong> Mid-market East India promoters cannot sign ₹2–5 Cr ERP retainers; they run on Excel, Tally & paper QA logs.</span>
+                      <span><strong>Ticket Mismatch:</strong> Mid-market East India promoters cannot sign ₹2–5 Cr ERP retainers; they run on Excel, Tally &amp; paper QA logs.</span>
                     </li>
                     <li class="flex items-start gap-2">
                       <i data-lucide="x-circle" class="w-3.5 h-3.5 text-riskCrimson mt-0.5 shrink-0"></i>
@@ -458,7 +857,7 @@
                     </li>
                     <li class="flex items-start gap-2">
                       <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5 text-roiEmerald mt-0.5 shrink-0"></i>
-                      <span><strong>Land & Expand:</strong> Converts 35% of pilots into ₹50L/yr Managed Analytics/ERP/ESG retainers.</span>
+                      <span><strong>Land &amp; Expand:</strong> Converts 35% of pilots into ₹50L/yr Managed Analytics/ERP/ESG retainers.</span>
                     </li>
                   </ul>
                 </div>
@@ -470,8 +869,8 @@
           </div>
 
           <!-- AI Credibility Callout Banner -->
-          <div class="bg-gradient-to-r from-pwcOrange/15 via-bgCard to-bgCard border border-pwcOrange/40 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div class="p-2.5 rounded-lg bg-pwcOrange/20 text-pwcAmber shrink-0">
+          <div class="bp-glass border-pwcOrange/45 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4" style="background: linear-gradient(90deg, rgba(208, 74, 2, 0.18) 0%, rgba(12, 27, 46, 0.88) 45%);">
+            <div class="p-2.5 rounded-lg bg-pwcOrange/25 text-pwcAmber shrink-0">
               <i data-lucide="shield-alert" class="w-5 h-5"></i>
             </div>
             <div class="flex-1">
@@ -479,7 +878,7 @@
                 <h3 class="text-xs font-bold uppercase tracking-wider text-pwcAmber">2026 Big Four AI Credibility Imperative</h3>
                 <span class="px-2 py-0.5 rounded-full text-[10px] badge-published">2026 Published Data</span>
               </div>
-              <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+              <p class="text-xs text-gray-200 mt-1 leading-relaxed">
                 Following GPTZero's July 2026 probe flagging 4 PwC Middle East reports (alongside 2025–2026 AI citation failures at Deloitte, EY, and KPMG), Partners face acute pressure to prove AI reliability. This Kolkata offering deliberately deploys <strong>deterministic, explainable small ML (Random Forest/XGBoost + SHAP)</strong> with mandatory human-in-the-loop engineering sign-off—eliminating black-box hallucination exposure on factory floors.
               </p>
             </div>
@@ -491,11 +890,11 @@
         <!-- ========================================================= -->
         <section id="tab-clusters" class="tab-panel hidden space-y-6">
           <!-- Interactive East India Cluster Explorer -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass cad-corners rounded-xl p-6">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
               <div>
                 <h2 class="text-base font-bold text-white">Eastern India Mid-Market Industrial Cluster Explorer</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Select any ₹50 Cr – ₹500 Cr manufacturing belt to inspect shop-floor leaks and the optimal entry wedge</p>
+                <p class="text-xs text-gray-300 mt-0.5">Select any ₹50 Cr – ₹500 Cr manufacturing belt to inspect shop-floor leaks and the optimal entry wedge</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
             </div>
@@ -507,31 +906,31 @@
               </div>
 
               <!-- Dynamic Detail Panel -->
-              <div class="lg:col-span-7 bg-[#12161C] border border-borderSubtle rounded-xl p-5 flex flex-col justify-between" id="clusterDetailPanel">
+              <div class="lg:col-span-7 bp-glass-inner rounded-xl p-5 flex flex-col justify-between" id="clusterDetailPanel">
                 <!-- Populated by JS -->
               </div>
             </div>
           </div>
 
           <!-- Interactive Filterable Gap Matrix -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass rounded-xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h2 class="text-base font-bold text-white">Commercial & Operational Gap Matrix</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Why traditional enterprise consulting stalls—and how the 60-day Frugal Sprint bridges the divide</p>
+                <h2 class="text-base font-bold text-white">Commercial &amp; Operational Gap Matrix</h2>
+                <p class="text-xs text-gray-300 mt-0.5">Why traditional enterprise consulting stalls—and how the 60-day Frugal Sprint bridges the divide</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap" id="gapFilterBtns">
                 <button onclick="filterGapMatrix('all')" data-filter="all" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pwcOrange text-white">All Dimensions</button>
-                <button onclick="filterGapMatrix('commercial')" data-filter="commercial" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Commercial</button>
-                <button onclick="filterGapMatrix('operational')" data-filter="operational" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Operational</button>
-                <button onclick="filterGapMatrix('technical')" data-filter="technical" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Technical</button>
+                <button onclick="filterGapMatrix('commercial')" data-filter="commercial" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">Commercial</button>
+                <button onclick="filterGapMatrix('operational')" data-filter="operational" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">Operational</button>
+                <button onclick="filterGapMatrix('technical')" data-filter="technical" class="gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">Technical</button>
               </div>
             </div>
 
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse min-w-[680px]">
                 <thead>
-                  <tr class="border-b border-borderSubtle text-[11px] uppercase tracking-wider text-gray-400">
+                  <tr class="border-b border-borderSubtle text-[11px] uppercase tracking-wider text-bpCyan">
                     <th class="py-3 px-4 font-semibold w-1/5">Dimension</th>
                     <th class="py-3 px-4 font-semibold w-1/4 text-gray-300">Traditional PwC Enterprise</th>
                     <th class="py-3 px-4 font-semibold w-1/4 text-riskCrimson">East India Mid-Market Reality</th>
@@ -551,11 +950,11 @@
         <!-- ========================================================= -->
         <section id="tab-solution" class="tab-panel hidden space-y-6">
           <!-- Interactive 4-Phase 60-Day Sprint Stepper -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass cad-corners rounded-xl p-6">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
               <div>
-                <h2 class="text-base font-bold text-white">60-Day "Frugal Plant Diagnostic & Quality Automation Sprint"</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Fixed-fee ₹12L–₹18L (default ₹15L) • Zero ERP rip-and-replace • Click any phase to inspect stack & deliverables</p>
+                <h2 class="text-base font-bold text-white">60-Day "Frugal Plant Diagnostic &amp; Quality Automation Sprint"</h2>
+                <p class="text-xs text-gray-300 mt-0.5">Fixed-fee ₹12L–₹18L (default ₹15L) • Zero ERP rip-and-replace • Click any phase to inspect stack &amp; deliverables</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
             </div>
@@ -566,31 +965,31 @@
             </div>
 
             <!-- Active Phase Detail Card -->
-            <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5" id="sprintPhaseDetail">
+            <div class="bp-glass-inner rounded-xl p-5" id="sprintPhaseDetail">
               <!-- Populated by JS -->
             </div>
           </div>
 
           <!-- Interactive Synthetic Shop-Floor Diagnostic Demo -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass rounded-xl p-6">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="text-base font-bold text-white">Live Shop-Floor Diagnostic Prototype</h2>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-synthetic">Synthetic Plant Demo</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-0.5">Switch between 3 real-world East India shop-floor scenarios to preview Day-14 Pareto & Day-38 Explainable SHAP ML outputs</p>
+                <p class="text-xs text-gray-300 mt-0.5">Switch between 3 real-world East India shop-floor scenarios to preview Day-14 Pareto &amp; Day-38 Explainable SHAP ML outputs</p>
               </div>
 
               <!-- 3-Scenario Toggle -->
-              <div class="inline-flex flex-wrap bg-[#0F1216] p-1 rounded-xl border border-borderSubtle shrink-0 gap-1">
+              <div class="inline-flex flex-wrap bg-[#081526]/90 p-1 rounded-xl border border-borderSubtle shrink-0 gap-1">
                 <button id="btnDemoAdityapur" onclick="switchPlantDemo('adityapur')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all">
-                  Adityapur Grinding & CNC
+                  Adityapur Grinding &amp; CNC
                 </button>
-                <button id="btnDemoDurgapur" onclick="switchPlantDemo('durgapur')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">
-                  Durgapur Welding & P91
+                <button id="btnDemoDurgapur" onclick="switchPlantDemo('durgapur')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-all">
+                  Durgapur Welding &amp; P91
                 </button>
-                <button id="btnDemoHowrah" onclick="switchPlantDemo('howrah')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">
+                <button id="btnDemoHowrah" onclick="switchPlantDemo('howrah')" class="px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-all">
                   Howrah Casting Foundry
                 </button>
               </div>
@@ -604,10 +1003,10 @@
             <!-- Two Live Charts -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-5">
               <!-- Chart 3A: Pareto -->
-              <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5">
+              <div class="bp-glass-inner rounded-xl p-5">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div>
-                    <h3 class="text-sm font-bold text-white">Scrap & Downtime Rupee-Leak Pareto</h3>
+                    <h3 class="text-sm font-bold text-white">Scrap &amp; Downtime Rupee-Leak Pareto</h3>
                     <p class="text-xs text-gray-400">Monthly ₹ Lakh loss (bars) vs. Cumulative % (line)</p>
                   </div>
                   <span class="text-[11px] font-mono text-pwcAmber font-semibold">80/20 Rule</span>
@@ -618,7 +1017,7 @@
               </div>
 
               <!-- Chart 3B: Explainable ML Feature Importance -->
-              <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-5">
+              <div class="bp-glass-inner rounded-xl p-5">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div>
                     <h3 class="text-sm font-bold text-white">Explainable ML Root-Cause Drivers (SHAP)</h3>
@@ -646,11 +1045,11 @@
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
             <!-- LEFT PANEL: PwC Kolkata Practice P&L Simulator -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
+            <div class="bp-glass cad-corners rounded-xl p-6 space-y-5">
               <div class="flex items-center justify-between flex-wrap gap-2 border-b border-borderSubtle pb-4">
                 <div>
                   <h2 class="text-base font-bold text-white">PwC Kolkata Practice P&amp;L Simulator</h2>
-                  <p class="text-xs text-gray-400 mt-0.5">Lean Pod: 0.15 Partner/Director + 1 Manager + 2 Associates • 60–70% IP reuse</p>
+                  <p class="text-xs text-gray-300 mt-0.5">Lean Pod: 0.15 Partner/Director + 1 Manager + 2 Associates • 60–70% IP reuse</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
               </div>
@@ -659,44 +1058,44 @@
               <div class="space-y-4">
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Year-1 Pilot Plants</span>
+                    <span class="text-gray-200 font-medium">Year-1 Pilot Plants</span>
                     <span id="valPlants" class="font-mono font-bold text-pwcAmber">10 Plants</span>
                   </div>
                   <input id="sliderPlants" type="range" min="4" max="20" step="1" value="10" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>4</span><span>10 (Base)</span><span>20</span>
                   </div>
                 </div>
 
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Fixed 60-Day Sprint Fee</span>
+                    <span class="text-gray-200 font-medium">Fixed 60-Day Sprint Fee</span>
                     <span id="valFee" class="font-mono font-bold text-pwcAmber">₹15 Lakh</span>
                   </div>
                   <input id="sliderFee" type="range" min="12" max="18" step="1" value="15" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>₹12L</span><span>₹15L (Midpoint)</span><span>₹18L</span>
                   </div>
                 </div>
 
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Phase 2 Managed Services Conversion</span>
+                    <span class="text-gray-200 font-medium">Phase 2 Managed Services Conversion</span>
                     <span id="valConv" class="font-mono font-bold text-pwcAmber">35%</span>
                   </div>
                   <input id="sliderConv" type="range" min="15" max="60" step="5" value="35" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>15%</span><span>35% (Base)</span><span>60%</span>
                   </div>
                 </div>
 
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Phase 2 Annual Retainer</span>
+                    <span class="text-gray-200 font-medium">Phase 2 Annual Retainer</span>
                     <span id="valRetainer" class="font-mono font-bold text-pwcAmber">₹50 Lakh</span>
                   </div>
                   <input id="sliderRetainer" type="range" min="30" max="75" step="5" value="50" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>₹30L</span><span>₹50L (Base)</span><span>₹75L</span>
                   </div>
                 </div>
@@ -704,15 +1103,15 @@
 
               <!-- Live Outputs -->
               <div class="grid grid-cols-2 gap-3 pt-1">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                <div class="bp-glass-inner rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-gray-400">Year-1 Wedge Revenue</div>
                   <div id="outWedgeRev" class="text-lg font-bold font-mono text-white mt-0.5">₹1.50 Cr</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                <div class="bp-glass-inner rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-gray-400">Year-2 Recurring Revenue</div>
                   <div id="outPhase2Rev" class="text-lg font-bold font-mono text-pwcAmber mt-0.5">₹1.75 Cr</div>
                 </div>
-                <div class="bg-pwcOrange/15 border border-pwcOrange/40 rounded-lg p-3.5">
+                <div class="bg-pwcOrange/15 border border-pwcOrange/45 rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-pwcAmber font-semibold">18-Month Account Pool</div>
                   <div id="outTotalPool" class="text-xl font-bold font-mono text-white mt-0.5">₹3.25 Cr</div>
                 </div>
@@ -723,7 +1122,7 @@
               </div>
 
               <!-- Reusable-IP Margin Scaling Chart -->
-              <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-4">
+              <div class="bp-glass-inner rounded-xl p-4">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-bold text-white">Reusable-IP Margin Scaling (Plant #1 → Plant #<span id="labelMaxPlant">10</span>)</h3>
                   <span class="text-[10px] font-mono text-pwcAmber">25% → 54% GM</span>
@@ -735,11 +1134,11 @@
             </div>
 
             <!-- RIGHT PANEL: Factory Promoter ROI Calculator -->
-            <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
+            <div class="bp-glass cad-corners rounded-xl p-6 space-y-5">
               <div class="flex items-center justify-between flex-wrap gap-2 border-b border-borderSubtle pb-4">
                 <div>
                   <h2 class="text-base font-bold text-white">Factory Promoter ROI Calculator</h2>
-                  <p class="text-xs text-gray-400 mt-0.5">Synced to Sprint Fee: <span id="syncedFeeBadge" class="font-mono font-bold text-pwcAmber">₹15L</span> • Zero ERP capex required</p>
+                  <p class="text-xs text-gray-300 mt-0.5">Synced to Sprint Fee: <span id="syncedFeeBadge" class="font-mono font-bold text-pwcAmber">₹15L</span> • Zero ERP capex required</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
               </div>
@@ -748,33 +1147,33 @@
               <div class="space-y-4">
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Plant Annual Revenue</span>
+                    <span class="text-gray-200 font-medium">Plant Annual Revenue</span>
                     <span id="valPlantRev" class="font-mono font-bold text-roiEmerald">₹150 Cr</span>
                   </div>
                   <input id="sliderPlantRev" class="emerald-slider" type="range" min="50" max="500" step="10" value="150" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>₹50 Cr</span><span>₹150 Cr (Mid)</span><span>₹500 Cr</span>
                   </div>
                 </div>
 
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Current Annual Scrap &amp; Downtime Loss %</span>
+                    <span class="text-gray-200 font-medium">Current Annual Scrap &amp; Downtime Loss %</span>
                     <span id="valLeakPct" class="font-mono font-bold text-riskCrimson">5.0%</span>
                   </div>
                   <input id="sliderLeakPct" class="emerald-slider" type="range" min="2" max="10" step="0.5" value="5" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>2.0%</span><span>5.0% (Typical)</span><span>10.0%</span>
                   </div>
                 </div>
 
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-gray-300 font-medium">Target Loss Reduction via 60-Day Sprint</span>
+                    <span class="text-gray-200 font-medium">Target Loss Reduction via 60-Day Sprint</span>
                     <span id="valRedPct" class="font-mono font-bold text-roiEmerald">20%</span>
                   </div>
                   <input id="sliderRedPct" class="emerald-slider" type="range" min="10" max="35" step="1" value="20" oninput="updateFinancialModels()" />
-                  <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div class="flex justify-between text-[10px] text-gray-400 font-mono mt-1">
                     <span>10% (Conservative)</span><span>20% (Base)</span><span>35%</span>
                   </div>
                 </div>
@@ -782,7 +1181,7 @@
 
               <!-- Live Client ROI Outputs -->
               <div class="grid grid-cols-2 gap-3 pt-1">
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                <div class="bp-glass-inner rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-gray-400">Est. Annual Rupee Leak</div>
                   <div id="outAnnualLeak" class="text-lg font-bold font-mono text-riskCrimson mt-0.5">₹7.50 Cr</div>
                 </div>
@@ -790,18 +1189,18 @@
                   <div class="text-[10px] uppercase text-roiEmerald font-semibold">Annual Client Savings</div>
                   <div id="outClientSavings" class="text-xl font-bold font-mono text-white mt-0.5">₹1.50 Cr</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                <div class="bp-glass-inner rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-gray-400">Net Year-1 ROI Multiple</div>
                   <div id="outRoiMultiple" class="text-xl font-bold font-mono text-roiEmerald mt-0.5">9.0x</div>
                 </div>
-                <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+                <div class="bp-glass-inner rounded-lg p-3.5">
                   <div class="text-[10px] uppercase text-gray-400">Payback Period</div>
                   <div id="outPayback" class="text-xl font-bold font-mono text-pwcAmber mt-0.5">1.2 mos</div>
                 </div>
               </div>
 
               <!-- Client ROI Visual Chart -->
-              <div class="bg-[#12161C] border border-borderSubtle rounded-xl p-4">
+              <div class="bp-glass-inner rounded-xl p-4">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-xs font-bold text-white">Promoter Economics: Fee vs. Year-1 Value Created</h3>
                   <span class="text-[10px] font-mono text-roiEmerald">₹ Lakh</span>
@@ -820,11 +1219,11 @@
         <!-- ========================================================= -->
         <section id="tab-gtm" class="tab-panel hidden space-y-6">
           <!-- Low-CAC Cluster Acquisition Playbook -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass cad-corners rounded-xl p-6">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
               <div>
                 <h2 class="text-base font-bold text-white">Low-CAC Cluster Acquisition Playbook</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Three batch-distribution channels that eliminate unprofitable single-plant cold sales</p>
+                <p class="text-xs text-gray-300 mt-0.5">Three batch-distribution channels that eliminate unprofitable single-plant cold sales</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-modeled">Modeled Business Case</span>
             </div>
@@ -834,18 +1233,18 @@
           </div>
 
           <!-- Interactive Risk & Guardrail Matrix -->
-          <div class="bg-bgCard border border-borderSubtle rounded-xl p-6">
+          <div class="bp-glass rounded-xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
                 <h2 class="text-base font-bold text-white">Execution Risk &amp; CEO Guardrail Matrix</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Pre-engineered commercial, technical, and 2026 AI governance controls to protect margin and brand trust</p>
+                <p class="text-xs text-gray-300 mt-0.5">Pre-engineered commercial, technical, and 2026 AI governance controls to protect margin and brand trust</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="filterRiskCards('all')" data-rfilter="all" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pwcOrange text-white">All Risks</button>
-                <button onclick="filterRiskCards('Data')" data-rfilter="Data" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Data</button>
-                <button onclick="filterRiskCards('Commercial')" data-rfilter="Commercial" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">Commercial</button>
-                <button onclick="filterRiskCards('People')" data-rfilter="People" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">People</button>
-                <button onclick="filterRiskCards('AI Trust')" data-rfilter="AI Trust" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white">AI Trust</button>
+                <button onclick="filterRiskCards('Data')" data-rfilter="Data" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">Data</button>
+                <button onclick="filterRiskCards('Commercial')" data-rfilter="Commercial" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">Commercial</button>
+                <button onclick="filterRiskCards('People')" data-rfilter="People" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">People</button>
+                <button onclick="filterRiskCards('AI Trust')" data-rfilter="AI Trust" class="risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white">AI Trust</button>
               </div>
             </div>
             <div id="riskGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -860,15 +1259,25 @@
       <!-- SUMMARY / PRINT VIEW (Hidden unless toggled)              -->
       <!-- ========================================================= -->
       <div id="printSummaryView" class="hidden flex-1 px-4 sm:px-8 py-6 max-w-5xl w-full mx-auto space-y-6">
-        <div class="print-card bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-5">
-          <!-- Print Header -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderSubtle print-border pb-4">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-pwcAmber">Executive Strategy Brief • PwC India (East Region – Kolkata)</div>
-              <h2 class="text-xl font-bold text-white mt-0.5">Closing the Frugal AI Gap: Eastern India Mid-Market Manufacturing</h2>
-              <p class="text-xs text-gray-400 print-muted mt-1">Target Segment: ₹50 Cr – ₹500 Cr Industrial Manufacturers (West Bengal, Jharkhand, Odisha)</p>
+        <div class="print-card bp-glass rounded-xl p-6 space-y-5">
+          <!-- Print Header with INDUS Logo Lockup -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderSubtle print-border pb-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-[#081526] border border-bpCyan/40 p-1 flex items-center justify-center print-card">
+                <svg class="w-full h-full"><use href="#indus-logo-emblem"></use></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold tracking-[0.16em] text-white print-dark-text">INDUS</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-bpCyan print-muted">Digital Transformation</span>
+                  <span class="text-gray-500">•</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-pwcAmber">PwC India (East – Kolkata)</span>
+                </div>
+                <h2 class="text-xl font-bold text-white print-dark-text mt-0.5">Closing the Frugal AI Gap: Eastern India Mid-Market Manufacturing</h2>
+                <p class="text-xs text-gray-300 print-muted mt-0.5">Target Segment: ₹50 Cr – ₹500 Cr Industrial Manufacturers (West Bengal, Jharkhand, Odisha)</p>
+              </div>
             </div>
-            <div class="text-left sm:text-right">
+            <div class="text-left sm:text-right shrink-0">
               <div class="text-[11px] font-mono text-gray-400 print-muted">FY2026 Strategic Case</div>
               <div class="text-xs font-semibold text-roiEmerald">60-Day Productized Sprint</div>
             </div>
@@ -876,22 +1285,22 @@
 
           <!-- Print KPI Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+            <div class="print-card bp-glass-inner rounded-lg p-3">
               <div class="text-[10px] uppercase text-gray-400 print-muted">PwC Global / APAC FY26</div>
-              <div class="text-base font-bold font-mono text-white mt-0.5">+3.5% / +7.7%</div>
+              <div class="text-base font-bold font-mono text-white print-dark-text mt-0.5">+3.5% / +7.7%</div>
               <div class="text-[10px] text-gray-400 print-muted">Published FY26 Results</div>
             </div>
-            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+            <div class="print-card bp-glass-inner rounded-lg p-3">
               <div class="text-[10px] uppercase text-gray-400 print-muted">Mfg AI Paradox</div>
               <div class="text-base font-bold font-mono text-riskCrimson mt-0.5">59% vs 60.6/100</div>
               <div class="text-[10px] text-gray-400 print-muted">0 Leader-tier Firms</div>
             </div>
-            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+            <div class="print-card bp-glass-inner rounded-lg p-3">
               <div class="text-[10px] uppercase text-gray-400 print-muted">18-Mo Modeled Pool</div>
               <div id="printTotalPool" class="text-base font-bold font-mono text-roiEmerald mt-0.5">₹3.25 Cr</div>
               <div id="printMarginNote" class="text-[10px] text-gray-400 print-muted">10 Pilots → 35% Phase 2</div>
             </div>
-            <div class="print-card bg-[#12161C] border border-borderSubtle rounded-lg p-3">
+            <div class="print-card bp-glass-inner rounded-lg p-3">
               <div class="text-[10px] uppercase text-gray-400 print-muted">MSME Mfg AI Prize</div>
               <div class="text-base font-bold font-mono text-pwcAmber mt-0.5">$135.6–149.9B</div>
               <div class="text-[10px] text-gray-400 print-muted">PwC–ORF (2035)</div>
@@ -902,17 +1311,17 @@
           <div class="space-y-4 text-xs leading-relaxed">
             <div>
               <h3 class="font-bold text-sm text-pwcAmber mb-1">1. The Strategic Problem &amp; Commercial Missing Link</h3>
-              <p class="print-muted text-gray-300">
+              <p class="print-muted text-gray-200">
                 While PwC India's July 2026 research shows <strong>59%</strong> of Indian industrial manufacturers view AI as their top 5-year strategic technology, its October 2026 <em>AI Readiness Index</em> ranked Manufacturing dead last at <strong>60.6/100</strong> with <strong>zero Leader-tier firms</strong> and Execution (15.1/25) as the weakest pillar. Across East India's ₹50–500 Cr manufacturing clusters (Adityapur, Durgapur, Howrah, Rourkela), promoter-led plants cannot sign ₹1.5–5 Cr enterprise ERP retainers, leaving a high-margin mid-market gap to boutique vendors.
               </p>
             </div>
 
             <div>
               <h3 class="font-bold text-sm text-pwcAmber mb-1">2. The 60-Day Productized Solution &amp; Target Shop-Floor Scenarios</h3>
-              <p class="print-muted text-gray-300 mb-2">
+              <p class="print-muted text-gray-200 mb-2">
                 A fixed-fee ₹12–18L sprint delivered by a lean pod (0.15 Partner/Director + 1 Manager + 2 Associates): Days 1–14 Shop-Floor Value Audit (Rupee-Leak Pareto), Days 15–38 Lightweight Excel/Mobile Ingestion + Deterministic Python ML (XGBoost/Random Forest + SHAP) &amp; Power BI, Days 39–52 Floor Shadow-Run, and Days 53–60 Executive ROI Readout &amp; Phase 2 Managed Services conversion.
               </p>
-              <ul class="list-disc pl-5 space-y-1 print-muted text-gray-300">
+              <ul class="list-disc pl-5 space-y-1 print-muted text-gray-200">
                 <li><strong>Adityapur Precision Grinding &amp; CNC:</strong> Targets ₹14.8L/mo leak (grinding burn, Ra &gt; 0.8µm, GD&amp;T runout) → ₹3.3–4.1L/mo 60-day recovery.</li>
                 <li><strong>Durgapur Heavy Fabrication &amp; P91 Piping:</strong> Targets ₹18.2L/mo leak (RT/UT weld rework, PWHT HAZ hardness drift) → ₹4.0–5.1L/mo 60-day recovery.</li>
                 <li><strong>Howrah Casting &amp; Valve Foundry:</strong> Targets ₹12.4L/mo leak (gas porosity, shrinkage cavities, furnace downtime) → ₹2.6–3.4L/mo 60-day recovery.</li>
@@ -921,7 +1330,7 @@
 
             <div>
               <h3 class="font-bold text-sm text-pwcAmber mb-1">3. Key Risk Guardrails</h3>
-              <ul class="list-disc pl-5 space-y-1 print-muted text-gray-300">
+              <ul class="list-disc pl-5 space-y-1 print-muted text-gray-200">
                 <li><strong>Day-5 Data Gate:</strong> Contractual go/no-go pivot to structured data capture if historical paper logs are unusable.</li>
                 <li><strong>Hard Menu Boundaries:</strong> Fixed fee covers max 2 production lines + 1 primary KPI; extras trigger Phase 2 pricing.</li>
                 <li><strong>Supervisor Co-Design:</strong> Week-2 form co-design cuts end-of-shift reporting by 30+ min/day to drive operator adoption.</li>
@@ -933,12 +1342,12 @@
       </div>
 
       <!-- Executive Disclaimer Footer -->
-      <footer class="mt-auto border-t border-borderSubtle bg-[#13171D] px-4 sm:px-6 lg:px-8 py-4 text-[11px] text-gray-400">
+      <footer class="mt-auto border-t border-borderSubtle bp-glass px-4 sm:px-6 lg:px-8 py-4 text-[11px] text-gray-300">
         <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between gap-2">
           <div>
-            <strong class="text-gray-300">Published Sources Cited:</strong> PwC FY26 Global Annual Review; PwC India <em>"Rewriting the Rules: The Next Chapter of Indian Industrial Manufacturing"</em> (Jul 2026); PwC India <em>"India AI Readiness & Maturity Index"</em> (Oct 2026); PwC India–ORF <em>"Unlocking the AI Edge for MSMEs"</em> (Mar 2026).
+            <strong class="text-white">Published Sources Cited:</strong> PwC FY26 Global Annual Review; PwC India <em>"Rewriting the Rules: The Next Chapter of Indian Industrial Manufacturing"</em> (Jul 2026); PwC India <em>"India AI Readiness &amp; Maturity Index"</em> (Oct 2026); PwC India–ORF <em>"Unlocking the AI Edge for MSMEs"</em> (Mar 2026).
           </div>
-          <div class="md:text-right shrink-0">
+          <div class="md:text-right shrink-0 text-gray-400">
             Sprint pricing, unit economics, and plant diagnostic figures are modeled/synthetic illustrations for strategic evaluation.
           </div>
         </div>
@@ -950,10 +1359,10 @@
   <!-- APPLICATION LOGIC & CHART.JS ENGINE                       -->
   <!-- ========================================================= -->
   <script>
-    // Global Chart.js Defaults for Dark Executive Theme
-    Chart.defaults.color = '#9CA3AF';
+    // Global Chart.js Defaults for Blueprint Navy Executive Theme
+    Chart.defaults.color = '#CBD5E1';
     Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
-    Chart.defaults.borderColor = '#2A323D';
+    Chart.defaults.borderColor = 'rgba(96, 165, 250, 0.18)';
 
     // Store active Chart instances for clean destruction/updates
     const charts = {};
@@ -1224,8 +1633,8 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabId;
         btn.className = isActive
-          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-pwcOrange/15 text-white border border-pwcOrange/40'
-          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCard hover:text-white border border-transparent';
+          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-pwcOrange/20 text-white border border-pwcOrange/50'
+          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-gray-300 hover:bg-bgCardHover hover:text-white border border-transparent';
         const icon = btn.querySelector('svg');
         if (icon) {
           icon.classList.toggle('text-pwcAmber', isActive);
@@ -1287,8 +1696,8 @@
           datasets: [{
             label: 'FY26 Local-Currency Growth (%)',
             data: [4.7, 4.3, 3.8, 3.5],
-            backgroundColor: ['#374151', '#374151', '#374151', '#D04A02'],
-            borderColor: ['#4B5563', '#4B5563', '#4B5563', '#EB8C00'],
+            backgroundColor: ['rgba(100, 116, 139, 0.7)', 'rgba(100, 116, 139, 0.7)', 'rgba(100, 116, 139, 0.7)', '#D04A02'],
+            borderColor: ['rgba(148, 163, 184, 0.6)', 'rgba(148, 163, 184, 0.6)', 'rgba(148, 163, 184, 0.6)', '#EB8C00'],
             borderWidth: 1,
             borderRadius: 6,
             barPercentage: 0.55
@@ -1300,8 +1709,8 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#181D24',
-              borderColor: '#2A323D',
+              backgroundColor: '#0C1B2E',
+              borderColor: 'rgba(56, 189, 248, 0.4)',
               borderWidth: 1,
               titleColor: '#F3F4F6',
               bodyColor: '#EB8C00',
@@ -1314,7 +1723,7 @@
             y: {
               beginAtZero: true,
               max: 6,
-              grid: { color: '#2A323D' },
+              grid: { color: 'rgba(96, 165, 250, 0.14)' },
               ticks: { callback: v => v + '%' }
             },
             x: { grid: { display: false } }
@@ -1330,10 +1739,10 @@
 
       btnReg.className = mode === 'region'
         ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-pwcOrange text-white transition-colors'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-gray-400 hover:text-white transition-colors';
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-colors';
       btnSrv.className = mode === 'service'
         ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-pwcOrange text-white transition-colors'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-gray-400 hover:text-white transition-colors';
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-colors';
 
       renderDivergenceChart();
     }
@@ -1346,7 +1755,7 @@
       const isRegion = currentDivergenceMode === 'region';
       const labels = isRegion ? ['Asia Pacific ($9.4B)', 'Americas', 'EMEA'] : ['Tax & Legal (LFL)', 'Advisory (LFL)', 'Assurance (Unadj.)'];
       const data = isRegion ? [7.7, 4.6, 0.7] : [6.3, 3.0, 0.7];
-      const colors = isRegion ? ['#10B981', '#EB8C00', '#EF4444'] : ['#10B981', '#EB8C00', '#EF4444'];
+      const colors = ['#10B981', '#EB8C00', '#EF4444'];
 
       charts.divergence = new Chart(ctx, {
         type: 'bar',
@@ -1367,8 +1776,8 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#181D24',
-              borderColor: '#2A323D',
+              backgroundColor: '#0C1B2E',
+              borderColor: 'rgba(56, 189, 248, 0.4)',
               borderWidth: 1,
               callbacks: {
                 label: (ctx) => ` FY26 Growth: +${ctx.raw}%`
@@ -1379,7 +1788,7 @@
             x: {
               beginAtZero: true,
               max: 9,
-              grid: { color: '#2A323D' },
+              grid: { color: 'rgba(96, 165, 250, 0.14)' },
               ticks: { callback: v => v + '%' }
             },
             y: { grid: { display: false } }
@@ -1398,14 +1807,14 @@
         return `
           <button onclick="selectCluster('${c.id}')" class="w-full text-left p-4 rounded-xl border transition-all ${
             active
-              ? 'bg-pwcOrange/15 border-pwcOrange text-white shadow-md shadow-pwcOrange/10'
-              : 'bg-[#12161C] border-borderSubtle text-gray-300 hover:border-gray-500'
+              ? 'bg-pwcOrange/20 border-pwcOrange text-white shadow-md shadow-pwcOrange/10'
+              : 'bp-glass-inner text-gray-300 hover:border-bpCyan/50'
           }">
             <div class="flex items-center justify-between">
               <span class="font-bold text-sm">${c.name}</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0F1216] text-pwcAmber border border-borderSubtle">${c.state}</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#081526] text-pwcAmber border border-borderSubtle">${c.state}</span>
             </div>
-            <div class="text-xs text-gray-400 mt-1">${c.scale}</div>
+            <div class="text-xs text-gray-300 mt-1">${c.scale}</div>
           </button>
         `;
       }).join('');
@@ -1425,15 +1834,15 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div class="bg-bgCard border border-borderSubtle rounded-lg p-3.5">
-              <div class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Core Industries</div>
+            <div class="bp-glass rounded-lg p-3.5">
+              <div class="text-[10px] uppercase tracking-wider text-bpCyan font-semibold mb-1">Core Industries</div>
               <div class="text-gray-200 leading-relaxed">${activeCluster.industries}</div>
             </div>
-            <div class="bg-bgCard border border-borderSubtle rounded-lg p-3.5">
-              <div class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Target Plant Profile</div>
+            <div class="bp-glass rounded-lg p-3.5">
+              <div class="text-[10px] uppercase tracking-wider text-bpCyan font-semibold mb-1">Target Plant Profile</div>
               <div class="text-gray-200 leading-relaxed">${activeCluster.profile}</div>
             </div>
-            <div class="bg-riskCrimson/10 border border-riskCrimson/30 rounded-lg p-3.5 sm:col-span-2">
+            <div class="bg-riskCrimson/10 border border-riskCrimson/35 rounded-lg p-3.5 sm:col-span-2">
               <div class="text-[10px] uppercase tracking-wider text-red-300 font-semibold mb-1">Dominant Shop-Floor Leaks</div>
               <div class="text-gray-100 leading-relaxed">${activeCluster.leaks}</div>
             </div>
@@ -1457,15 +1866,15 @@
         const active = btn.dataset.filter === filter;
         btn.className = active
           ? 'gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pwcOrange text-white'
-          : 'gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white';
+          : 'gap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white';
       });
 
       const filtered = filter === 'all' ? gapMatrixRows : gapMatrixRows.filter(r => r.category === filter);
       document.getElementById('gapMatrixBody').innerHTML = filtered.map(r => `
-        <tr class="hover:bg-[#1E242D]/60 transition-colors">
+        <tr class="hover:bg-bgCardHover transition-colors">
           <td class="py-3.5 px-4 font-bold text-white">${r.dimension}</td>
-          <td class="py-3.5 px-4 text-gray-400">${r.traditional}</td>
-          <td class="py-3.5 px-4 text-red-300/90">${r.reality}</td>
+          <td class="py-3.5 px-4 text-gray-300">${r.traditional}</td>
+          <td class="py-3.5 px-4 text-red-300">${r.reality}</td>
           <td class="py-3.5 px-4 text-emerald-300 font-medium">${r.bridge}</td>
         </tr>
       `).join('');
@@ -1481,12 +1890,12 @@
         return `
           <button onclick="selectSprintPhase(${idx})" class="text-left p-3.5 rounded-xl border transition-all ${
             active
-              ? 'bg-pwcOrange/15 border-pwcOrange text-white'
-              : 'bg-[#12161C] border-borderSubtle text-gray-400 hover:border-gray-500 hover:text-gray-200'
+              ? 'bg-pwcOrange/20 border-pwcOrange text-white'
+              : 'bp-glass-inner text-gray-300 hover:border-bpCyan/50 hover:text-white'
           }">
             <div class="flex items-center justify-between text-[11px] font-mono mb-1">
-              <span class="${active ? 'text-pwcAmber font-bold' : 'text-gray-500'}">${p.phase}</span>
-              <span class="px-1.5 py-0.5 rounded bg-[#0F1216] border border-borderSubtle text-[10px]">${p.days}</span>
+              <span class="${active ? 'text-pwcAmber font-bold' : 'text-bpCyan'}">${p.phase}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#081526] border border-borderSubtle text-[10px]">${p.days}</span>
             </div>
             <div class="text-xs font-bold leading-snug">${p.title}</div>
           </button>
@@ -1499,11 +1908,11 @@
           <div class="lg:col-span-7 space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-mono font-bold text-pwcAmber">${p.days}</span>
-              <span class="text-gray-600">•</span>
-              <span class="text-xs font-semibold text-blue-300">${p.framework}</span>
+              <span class="text-gray-500">•</span>
+              <span class="text-xs font-semibold text-bpCyan">${p.framework}</span>
             </div>
             <h3 class="text-base font-bold text-white">${p.title}</h3>
-            <ul class="space-y-2 text-xs text-gray-300">
+            <ul class="space-y-2 text-xs text-gray-200">
               ${p.activities.map(a => `
                 <li class="flex items-start gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-pwcAmber mt-1.5 shrink-0"></span>
@@ -1513,8 +1922,8 @@
             </ul>
           </div>
           <div class="lg:col-span-5 flex flex-col justify-between gap-3">
-            <div class="bg-bgCard border border-borderSubtle rounded-lg p-3.5">
-              <div class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Low-Capex Tech Stack Layer</div>
+            <div class="bp-glass rounded-lg p-3.5">
+              <div class="text-[10px] uppercase tracking-wider text-bpCyan font-semibold mb-1">Low-Capex Tech Stack Layer</div>
               <div class="text-xs font-mono text-pwcAmber font-medium">${p.stackLayer}</div>
             </div>
             <div class="bg-roiEmerald/10 border border-roiEmerald/40 rounded-lg p-3.5">
@@ -1542,7 +1951,7 @@
         if (!el) return;
         el.className = k === key
           ? 'px-3 py-2 rounded-lg text-xs font-semibold bg-pwcOrange text-white transition-all'
-          : 'px-3 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all';
+          : 'px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-all';
       });
 
       renderPlantDemoCharts();
@@ -1553,16 +1962,16 @@
 
       // Update 4-Column KPI strip
       document.getElementById('demoKpiStrip').innerHTML = `
-        <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+        <div class="bp-glass-inner rounded-lg p-3.5">
           <div class="text-[10px] uppercase text-gray-400">Active Cluster Scenario</div>
           <div class="text-sm font-bold text-white mt-0.5 leading-snug">${demo.name}</div>
           <div class="text-[10px] text-pwcAmber mt-0.5">${demo.tag}</div>
         </div>
-        <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+        <div class="bp-glass-inner rounded-lg p-3.5">
           <div class="text-[10px] uppercase text-gray-400">Est. Monthly Rupee Leak</div>
           <div class="text-lg font-bold font-mono text-riskCrimson mt-0.5">${demo.monthlyLeak}</div>
         </div>
-        <div class="bg-[#12161C] border border-borderSubtle rounded-lg p-3.5">
+        <div class="bp-glass-inner rounded-lg p-3.5">
           <div class="text-[10px] uppercase text-gray-400">Top-2 Pareto Drivers Share</div>
           <div class="text-lg font-bold font-mono text-pwcAmber mt-0.5">${demo.top2Share}</div>
         </div>
@@ -1627,13 +2036,13 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { labels: { boxWidth: 12, font: { size: 11 } } },
-              tooltip: { backgroundColor: '#181D24', borderColor: '#2A323D', borderWidth: 1 }
+              tooltip: { backgroundColor: '#0C1B2E', borderColor: 'rgba(56, 189, 248, 0.4)', borderWidth: 1 }
             },
             scales: {
               y: {
                 beginAtZero: true,
                 position: 'left',
-                grid: { color: '#2A323D' },
+                grid: { color: 'rgba(96, 165, 250, 0.14)' },
                 ticks: { callback: v => '₹' + v + 'L' }
               },
               y1: {
@@ -1660,7 +2069,7 @@
             datasets: [{
               label: 'SHAP Root-Cause Weight (%)',
               data: demo.shapValues,
-              backgroundColor: ['#10B981', '#10B981', '#EB8C00', '#6B7280', '#4B5563'],
+              backgroundColor: ['#10B981', '#10B981', '#EB8C00', '#38BDF8', '#64748B'],
               borderRadius: 5,
               barPercentage: 0.6
             }]
@@ -1672,8 +2081,8 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#181D24',
-                borderColor: '#2A323D',
+                backgroundColor: '#0C1B2E',
+                borderColor: 'rgba(56, 189, 248, 0.4)',
                 borderWidth: 1,
                 callbacks: { label: c => ` Predictive Weight: ${c.raw}%` }
               }
@@ -1682,7 +2091,7 @@
               x: {
                 beginAtZero: true,
                 max: 45,
-                grid: { color: '#2A323D' },
+                grid: { color: 'rgba(96, 165, 250, 0.14)' },
                 ticks: { callback: v => v + '%' }
               },
               y: { grid: { display: false }, ticks: { font: { size: 11 } } }
@@ -1777,7 +2186,7 @@
               label: 'Sprint Gross Margin (%)',
               data: marginPoints,
               borderColor: '#EB8C00',
-              backgroundColor: 'rgba(235, 140, 0, 0.15)',
+              backgroundColor: 'rgba(235, 140, 0, 0.16)',
               fill: true,
               tension: 0.3,
               pointBackgroundColor: '#D04A02',
@@ -1790,14 +2199,14 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#181D24',
-                borderColor: '#2A323D',
+                backgroundColor: '#0C1B2E',
+                borderColor: 'rgba(56, 189, 248, 0.4)',
                 borderWidth: 1,
                 callbacks: { label: c => ` Gross Margin: ${c.raw}%` }
               }
             },
             scales: {
-              y: { min: 20, max: 60, grid: { color: '#2A323D' }, ticks: { callback: v => v + '%' } },
+              y: { min: 20, max: 60, grid: { color: 'rgba(96, 165, 250, 0.14)' }, ticks: { callback: v => v + '%' } },
               x: { grid: { display: false }, ticks: { font: { size: 10 } } }
             }
           }
@@ -1815,7 +2224,7 @@
             datasets: [{
               label: '₹ Lakh',
               data: [feeLakh, Number(savingsLakh.toFixed(1)), Number(netValueLakh.toFixed(1))],
-              backgroundColor: ['#D04A02', '#10B981', '#3B82F6'],
+              backgroundColor: ['#D04A02', '#10B981', '#38BDF8'],
               borderRadius: 6,
               barPercentage: 0.5
             }]
@@ -1826,14 +2235,14 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#181D24',
-                borderColor: '#2A323D',
+                backgroundColor: '#0C1B2E',
+                borderColor: 'rgba(56, 189, 248, 0.4)',
                 borderWidth: 1,
                 callbacks: { label: c => ` ₹${c.raw} Lakh` }
               }
             },
             scales: {
-              y: { beginAtZero: true, grid: { color: '#2A323D' }, ticks: { callback: v => '₹' + v + 'L' } },
+              y: { beginAtZero: true, grid: { color: 'rgba(96, 165, 250, 0.14)' }, ticks: { callback: v => '₹' + v + 'L' } },
               x: { grid: { display: false } }
             }
           }
@@ -1848,17 +2257,17 @@
       const container = document.getElementById('gtmAccordion');
       if (!container) return;
       container.innerHTML = gtmPlays.map((g, i) => `
-        <div class="bg-[#12161C] border border-borderSubtle rounded-xl overflow-hidden">
-          <button onclick="toggleAccordion(${i})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#181D24] transition-colors">
+        <div class="bp-glass-inner rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(${i})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bgCardHover transition-colors">
             <div class="flex items-center gap-3 flex-wrap">
               <span class="text-sm font-bold text-white">${g.title}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-pwcOrange/15 text-pwcAmber border border-pwcOrange/30">${g.tag}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-pwcOrange/15 text-pwcAmber border border-pwcOrange/35">${g.tag}</span>
             </div>
-            <i id="acc-icon-${i}" data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform ${i === 0 ? 'rotate-180' : ''}"></i>
+            <i id="acc-icon-${i}" data-lucide="chevron-down" class="w-4 h-4 text-bpCyan transition-transform ${i === 0 ? 'rotate-180' : ''}"></i>
           </button>
-          <div id="acc-body-${i}" class="${i === 0 ? '' : 'hidden'} px-5 pb-4 pt-1 border-t border-borderSubtle/60 text-xs space-y-2">
-            <div><strong class="text-gray-300">Key Ecosystem Partners:</strong> <span class="text-gray-400">${g.partners}</span></div>
-            <div class="text-gray-300 leading-relaxed">${g.mechanics}</div>
+          <div id="acc-body-${i}" class="${i === 0 ? '' : 'hidden'} px-5 pb-4 pt-2 border-t border-borderSubtle text-xs space-y-2">
+            <div><strong class="text-bpCyan">Key Ecosystem Partners:</strong> <span class="text-gray-200">${g.partners}</span></div>
+            <div class="text-gray-200 leading-relaxed">${g.mechanics}</div>
           </div>
         </div>
       `).join('');
@@ -1877,19 +2286,21 @@
         const active = btn.dataset.rfilter === category;
         btn.className = active
           ? 'risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pwcOrange text-white'
-          : 'risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F1216] text-gray-400 border border-borderSubtle hover:text-white';
+          : 'risk-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#081526]/85 text-gray-300 border border-borderSubtle hover:text-white';
       });
 
       const grid = document.getElementById('riskGrid');
       if (!grid) return;
       const list = category === 'all' ? riskItems : riskItems.filter(r => r.category === category);
       grid.innerHTML = list.map(r => `
+        <div class="bp-glass-inner rounded-xl p-5 flex flex-col justify-between gap-3 hover:border-bpCyan/45 transition-colors">
+          <div>
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[11px] font-mono uppercase text-gray-400">${r.category} Risk</span>
+              <span class="text-[11px] font-mono uppercase text-bpCyan">${r.category} Risk</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${r.sevColor}">${r.severity}</span>
             </div>
             <h3 class="text-sm font-bold text-white mb-2">${r.title}</h3>
-            <p class="text-xs text-gray-400 mb-3"><strong class="text-gray-300">Trigger:</strong> ${r.trigger}</p>
+            <p class="text-xs text-gray-300 mb-3"><strong class="text-gray-100">Trigger:</strong> ${r.trigger}</p>
           </div>
           <div class="bg-roiEmerald/10 border border-roiEmerald/35 rounded-lg p-3 text-xs text-emerald-200 leading-relaxed">
             <strong class="text-roiEmerald block mb-0.5">CEO Mitigation Guardrail:</strong>
